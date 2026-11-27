@@ -37,6 +37,7 @@ namespace Data_Manager.Models
         public string Description { get; set; }
         public Nullable<int> Org_Id { get; set; }
         public string PurchaseStatus { get; set; }
+        public Nullable<bool> GL_Status { get; set; }
     
         public virtual ICollection<tbl_SaleDetail> tbl_SaleDetail { get; set; }
         public virtual tbl_SalesTypeSetupForm tbl_SalesTypeSetupForm { get; set; }

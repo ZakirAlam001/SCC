@@ -365,7 +365,13 @@ namespace Data_Manager.Controllers
                     acc.UserID = Convert.ToInt32(Session["UserID"]);
                     db.tbl_Account_Mst_Transaction.Add(acc);
                     db.SaveChanges();
-                    
+
+                    var TransactionStatusUpdate = db.tbl_SaleMaster.FirstOrDefault(x => x.SaleMst_ID == masterRecordId);
+                    if (TransactionStatusUpdate != null && db.tbl_Account_Mst_Transaction.Any(a => a.SaleMst_ID == masterRecordId))
+                    {
+                        TransactionStatusUpdate.GL_Status = true;
+                        db.SaveChanges();
+                    }
                     tranScope.Complete();
                 }
                 catch (Exception ex)

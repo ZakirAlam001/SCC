@@ -204,7 +204,14 @@ namespace Data_Manager.Controllers
                 acc.CreateBy = Session["name"].ToString();
                 //acc.UserID=null;
                 db.tbl_Vendors_Mst_Transaction.Add(acc);
-                db.SaveChanges(); 
+                db.SaveChanges();
+
+                var TransactionStatusUpdate = db.tbl_StockMst.FirstOrDefault(x => x.StockMstId == StockMstId);
+                if (TransactionStatusUpdate != null && db.tbl_Vendors_Mst_Transaction.Any(a => a.StockMstId == StockMstId))
+                {
+                    TransactionStatusUpdate.GL_Status = true;
+                    db.SaveChanges();
+                }
             }
             return RedirectToAction("Index");
         }

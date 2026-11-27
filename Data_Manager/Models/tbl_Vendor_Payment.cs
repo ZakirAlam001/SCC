@@ -34,6 +34,7 @@ namespace Data_Manager.Models
         public string CreateBy { get; set; }
         public string UpdateBy { get; set; }
         public Nullable<int> Org_Id { get; set; }
+        public Nullable<bool> GL_Status { get; set; }
     
         public virtual tbl_Account tbl_Account { get; set; }
         public virtual tbl_Vendor tbl_Vendor { get; set; }

@@ -483,6 +483,7 @@
           <Property Name="CreateBy" Type="nvarchar" MaxLength="50" />
           <Property Name="UpdateBy" Type="nvarchar" MaxLength="50" />
           <Property Name="Org_Id" Type="int" />
+          <Property Name="GL_Status" Type="bit" />
         </EntityType>
         <EntityType Name="tbl_RateList">
           <Key>
@@ -542,6 +543,7 @@
           <Property Name="UpdateBy" Type="nvarchar" MaxLength="50" />
           <Property Name="Org_Id" Type="int" />
           <Property Name="invoiceid" Type="bigint" />
+          <Property Name="GL_Status" Type="bit" />
         </EntityType>
         <EntityType Name="tbl_SalesTypeSetupForm">
           <Key>
@@ -583,6 +585,7 @@
           <Property Name="Description" Type="nvarchar" MaxLength="200" />
           <Property Name="Org_Id" Type="int" />
           <Property Name="PurchaseStatus" Type="nvarchar" MaxLength="1" />
+          <Property Name="GL_Status" Type="bit" />
         </EntityType>
         <EntityType Name="tbl_StockDaily">
           <Key>
@@ -615,6 +618,7 @@
           <Property Name="UpdateBy" Type="nvarchar" MaxLength="50" />
           <Property Name="Description" Type="nvarchar" MaxLength="200" />
           <Property Name="Org_Id" Type="int" />
+          <Property Name="GL_Status" Type="bit" />
         </EntityType>
         <EntityType Name="tbl_User">
           <Key>
@@ -675,6 +679,7 @@
           <Property Name="CreateBy" Type="nvarchar" MaxLength="50" />
           <Property Name="UpdateBy" Type="nvarchar" MaxLength="50" />
           <Property Name="Org_Id" Type="int" />
+          <Property Name="GL_Status" Type="bit" />
         </EntityType>
         <EntityType Name="tbl_Vendors_Mst_Transaction">
           <Key>
@@ -1814,6 +1819,7 @@ FROM [dbo].[tbl_Vendors_Mst_Transaction_Backup] AS [tbl_Vendors_Mst_Transaction_
           <NavigationProperty Name="tbl_Account" Relationship="db.FranchiseModel.FK_tbl_Payment_Rcv_tbl_Account" FromRole="tbl_Payment_Rcv" ToRole="tbl_Account" />
           <NavigationProperty Name="tbl_Employee" Relationship="db.FranchiseModel.FK_tbl_Payment_Rcv_tbl_Employee" FromRole="tbl_Payment_Rcv" ToRole="tbl_Employee" />
           <NavigationProperty Name="tbl_Account_Mst_Transaction" Relationship="db.FranchiseModel.FK_tbl_Account_Mst_Transaction_tbl_Payment_Rcv" FromRole="tbl_Payment_Rcv" ToRole="tbl_Account_Mst_Transaction" />
+          <Property Name="GL_Status" Type="Boolean" />
         </EntityType>
         <EntityType Name="tbl_SalesTypeSetupForm">
           <Key>
@@ -1860,6 +1866,7 @@ FROM [dbo].[tbl_Vendors_Mst_Transaction_Backup] AS [tbl_Vendors_Mst_Transaction_
           <NavigationProperty Name="tbl_Vendor" Relationship="db.FranchiseModel.FK_tbl_StockMst_tbl_Vendor" FromRole="tbl_StockMst" ToRole="tbl_Vendor" />
           <NavigationProperty Name="tbl_Stock" Relationship="db.FranchiseModel.FK_tbl_Stock_tbl_StockMst" FromRole="tbl_StockMst" ToRole="tbl_Stock" />
           <NavigationProperty Name="tbl_Vendors_Mst_Transaction" Relationship="db.FranchiseModel.FK_tbl_Vendors_Mst_Transaction_tbl_StockMst" FromRole="tbl_StockMst" ToRole="tbl_Vendors_Mst_Transaction" />
+          <Property Name="GL_Status" Type="Boolean" />
         </EntityType>
         <EntityType Name="tbl_User">
           <Key>
@@ -2127,6 +2134,7 @@ FROM [dbo].[tbl_Vendors_Mst_Transaction_Backup] AS [tbl_Vendors_Mst_Transaction_
           <Property Name="invoiceid" Type="Int64" />
           <NavigationProperty Name="tbl_SaleDetail" Relationship="db.FranchiseModel.FK_tbl_SaleDetail_tbl_SaleMaster" FromRole="tbl_SaleMaster" ToRole="tbl_SaleDetail" />
           <NavigationProperty Name="tbl_Employee" Relationship="db.FranchiseModel.FK_tbl_SaleMaster_tbl_Employee" FromRole="tbl_SaleMaster" ToRole="tbl_Employee" />
+          <Property Name="GL_Status" Type="Boolean" />
         </EntityType>
         <Association Name="FK_tbl_SaleDetail_tbl_SaleMaster">
           <End Type="db.FranchiseModel.tbl_SaleMaster" Role="tbl_SaleMaster" Multiplicity="0..1" />
@@ -2166,6 +2174,7 @@ FROM [dbo].[tbl_Vendors_Mst_Transaction_Backup] AS [tbl_Vendors_Mst_Transaction_
           <NavigationProperty Name="tbl_SalesTypeSetupForm" Relationship="db.FranchiseModel.FK_tbl_Stock_tbl_SalesTypeSetupForm" FromRole="tbl_Stock" ToRole="tbl_SalesTypeSetupForm" />
           <NavigationProperty Name="tbl_StockMst" Relationship="db.FranchiseModel.FK_tbl_Stock_tbl_StockMst" FromRole="tbl_Stock" ToRole="tbl_StockMst" />
           <NavigationProperty Name="tbl_Vendor" Relationship="db.FranchiseModel.FK_tbl_Stock_tbl_Vendor" FromRole="tbl_Stock" ToRole="tbl_Vendor" />
+          <Property Name="GL_Status" Type="Boolean" />
         </EntityType>
         <Association Name="FK_tbl_SaleDetail_tbl_Stock">
           <End Type="db.FranchiseModel.tbl_Stock" Role="tbl_Stock" Multiplicity="0..1" />
@@ -2541,6 +2550,7 @@ FROM [dbo].[tbl_Vendors_Mst_Transaction_Backup] AS [tbl_Vendors_Mst_Transaction_
           <NavigationProperty Name="tbl_Account" Relationship="db.FranchiseModel.FK_tbl_Vendor_Payment_tbl_Account" FromRole="tbl_Vendor_Payment" ToRole="tbl_Account" />
           <NavigationProperty Name="tbl_Vendor" Relationship="db.FranchiseModel.FK_tbl_Vendor_Payment_tbl_Vendor" FromRole="tbl_Vendor_Payment" ToRole="tbl_Vendor" />
           <NavigationProperty Name="tbl_Vendors_Mst_Transaction" Relationship="db.FranchiseModel.FK_tbl_Vendors_Mst_Transaction_tbl_Vendor_Payment" FromRole="tbl_Vendor_Payment" ToRole="tbl_Vendors_Mst_Transaction" />
+          <Property Name="GL_Status" Type="Boolean" />
         </EntityType>
         <Association Name="FK_tbl_Vendor_Payment_tbl_Account">
           <End Type="db.FranchiseModel.tbl_Account" Role="tbl_Account" Multiplicity="0..1" />
@@ -2957,6 +2967,7 @@ FROM [dbo].[tbl_Vendors_Mst_Transaction_Backup] AS [tbl_Vendors_Mst_Transaction_
           <EntitySetMapping Name="tbl_Payment_Rcv">
             <EntityTypeMapping TypeName="db.FranchiseModel.tbl_Payment_Rcv">
               <MappingFragment StoreEntitySet="tbl_Payment_Rcv">
+                <ScalarProperty Name="GL_Status" ColumnName="GL_Status" />
                 <ScalarProperty Name="Org_Id" ColumnName="Org_Id" />
                 <ScalarProperty Name="UpdateBy" ColumnName="UpdateBy" />
                 <ScalarProperty Name="CreateBy" ColumnName="CreateBy" />
@@ -2996,6 +3007,7 @@ FROM [dbo].[tbl_Vendors_Mst_Transaction_Backup] AS [tbl_Vendors_Mst_Transaction_
           <EntitySetMapping Name="tbl_StockMst">
             <EntityTypeMapping TypeName="db.FranchiseModel.tbl_StockMst">
               <MappingFragment StoreEntitySet="tbl_StockMst">
+                <ScalarProperty Name="GL_Status" ColumnName="GL_Status" />
                 <ScalarProperty Name="Org_Id" ColumnName="Org_Id" />
                 <ScalarProperty Name="Description" ColumnName="Description" />
                 <ScalarProperty Name="UpdateBy" ColumnName="UpdateBy" />
@@ -3127,6 +3139,7 @@ FROM [dbo].[tbl_Vendors_Mst_Transaction_Backup] AS [tbl_Vendors_Mst_Transaction_
           <EntitySetMapping Name="tbl_SaleMaster">
             <EntityTypeMapping TypeName="db.FranchiseModel.tbl_SaleMaster">
               <MappingFragment StoreEntitySet="tbl_SaleMaster">
+                <ScalarProperty Name="GL_Status" ColumnName="GL_Status" />
                 <ScalarProperty Name="invoiceid" ColumnName="invoiceid" />
                 <ScalarProperty Name="Org_Id" ColumnName="Org_Id" />
                 <ScalarProperty Name="UpdateBy" ColumnName="UpdateBy" />
@@ -3149,6 +3162,7 @@ FROM [dbo].[tbl_Vendors_Mst_Transaction_Backup] AS [tbl_Vendors_Mst_Transaction_
           <EntitySetMapping Name="tbl_Stock">
             <EntityTypeMapping TypeName="db.FranchiseModel.tbl_Stock">
               <MappingFragment StoreEntitySet="tbl_Stock">
+                <ScalarProperty Name="GL_Status" ColumnName="GL_Status" />
                 <ScalarProperty Name="PurchaseStatus" ColumnName="PurchaseStatus" />
                 <ScalarProperty Name="Org_Id" ColumnName="Org_Id" />
                 <ScalarProperty Name="Description" ColumnName="Description" />
@@ -3355,6 +3369,7 @@ FROM [dbo].[tbl_Vendors_Mst_Transaction_Backup] AS [tbl_Vendors_Mst_Transaction_
           <EntitySetMapping Name="tbl_Vendor_Payment">
             <EntityTypeMapping TypeName="db.FranchiseModel.tbl_Vendor_Payment">
               <MappingFragment StoreEntitySet="tbl_Vendor_Payment">
+                <ScalarProperty Name="GL_Status" ColumnName="GL_Status" />
                 <ScalarProperty Name="Org_Id" ColumnName="Org_Id" />
                 <ScalarProperty Name="UpdateBy" ColumnName="UpdateBy" />
                 <ScalarProperty Name="CreateBy" ColumnName="CreateBy" />

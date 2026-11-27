@@ -121,6 +121,13 @@ namespace Data_Manager.Controllers
                         //acc.UserID=null;
                         db.tbl_Vendors_Mst_Transaction.Add(acc);
                         db.SaveChanges();
+
+                        var TransactionStatusUpdate = db.tbl_Vendor_Payment.FirstOrDefault(x => x.Ven_Payment_ID == tbl_vendor_payment.Ven_Payment_ID);
+                        if (TransactionStatusUpdate != null && db.tbl_Vendors_Mst_Transaction.Any(a => a.Ven_Payment_ID == tbl_vendor_payment.Ven_Payment_ID))
+                        {
+                            TransactionStatusUpdate.GL_Status = true;
+                            db.SaveChanges();
+                        }
                         tranScope.Complete();
                         
                     }
