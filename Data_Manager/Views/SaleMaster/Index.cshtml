@@ -87,6 +87,7 @@
                                     <th>
                                         CreateDate
                                     </th>
+                                    <th>Verify</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
@@ -124,6 +125,16 @@
                                             @String.Format("{0:dd/MMM/yy HH:MM}", @item.CreateDate)
                                          
                                         </td>                                      
+                                        <td class="text-center">
+                                            @if (item.GL_Status == true)
+                                            {
+                                                <span class="label label-success" title="Verified"><i class="icon-ok"></i></span>
+                                            }
+                                            else
+                                            {
+                                                <span class="label label-danger" title="Not Verified"><i class="icon-remove"></i></span>
+                                            }
+                                        </td>
                                         <td>
                                            @* <a title="Edit" href="@Url.Action("Index", "SaleDetails", new { ids = item.SaleMst_ID }) "><i class="icon-pencil widget-icon-xlarge"></i></a>  |*@
                                             <a title="Detail" target="_blank" href="@Url.Action("Details", "SaleMaster", new { id = item.SaleMst_ID }) "><i class="icon-list widget-icon-xlarge"></i></a> |

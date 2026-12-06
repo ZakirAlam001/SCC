@@ -57,6 +57,7 @@
                                     <th>
                                         Create Date
                                     </th>
+                                    <th>Verify</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
@@ -84,6 +85,16 @@
                                         </td>
                                         <td>
                                             @item.CreateDate
+                                        </td>
+                                        <td class="text-center">
+                                            @if (item.GL_Status == true)
+                                            {
+                                                <span class="label label-success" title="Verified"><i class="icon-ok"></i></span>
+                                            }
+                                            else
+                                            {
+                                                <span class="label label-danger" title="Not Verified"><i class="icon-remove"></i></span>
+                                            }
                                         </td>
 
                                         <td>
