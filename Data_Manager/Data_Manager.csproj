@@ -933,6 +933,10 @@
     <Content Include="img\3.jpg" />
     <Content Include="img\4.jpg" />
     <Content Include="img\5.jpg" />
+    <Content Include="img\biz-slide-1.jpg" />
+    <Content Include="img\biz-slide-2.jpg" />
+    <Content Include="img\biz-slide-3.jpg" />
+    <Content Include="img\biz-slide-4.jpg" />
     <Content Include="img\example\user\dmitry_b.jpg" />
     <Content Include="img\loading.gif" />
     <Content Include="img\Logo.ico" />

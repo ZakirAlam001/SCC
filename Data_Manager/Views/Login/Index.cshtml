@@ -7,12 +7,12 @@
 <html>
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>Sign In Welcome to software</title>
+    <title>Bitzenta - Sign In</title>
     @*<link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />*@
     <meta name="viewport" content="width=device-width" />
     @*@Styles.Render("~/Content/css")*@
     @*@Scripts.Render("~/bundles/modernizr")*@
-    <link rel="icon" type="image/ico" href="favicon.ico" />
+    <link rel="icon" type="image/ico" href="~/img/Logo.ico" />
     <link href="~/css/stylesheets.css" rel="stylesheet" type="text/css" />
     <link href="~/css/datepickerjquery.css" rel="stylesheet" />
 
@@ -137,43 +137,117 @@
 
                 <div class="content">
                     <style>
-                        img {
+                        .biz-banner-img {
                             width: 100%;
+                            border-radius: 6px;
+                        }
+                        .biz-carousel {
+                            border-radius: 8px;
+                            overflow: hidden;
+                            border: 1px solid rgba(126, 211, 255, 0.25);
+                            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+                        }
+                        .biz-carousel .carousel-content {
+                            position: relative;
+                        }
+                        .biz-carousel .carousel-content img {
+                            width: 100%;
+                            display: block;
+                            object-fit: cover;
+                        }
+                        .biz-caption {
+                            position: absolute;
+                            left: 0;
+                            right: 0;
+                            bottom: 0;
+                            padding: 26px 20px 28px;
+                            background: linear-gradient(to top, rgba(8, 19, 34, 0.92) 0%, rgba(8, 19, 34, 0.65) 55%, rgba(8, 19, 34, 0) 100%);
+                            text-align: left;
+                        }
+                        .biz-caption h4 {
+                            margin: 0 0 4px;
+                            color: #ffffff;
+                            font-size: 16px;
+                            font-weight: 700;
+                            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+                        }
+                        .biz-caption p {
+                            margin: 0;
+                            color: #cbe7f8;
+                            font-size: 12px;
+                        }
+                        .biz-carousel .carousel-indicators {
+                            bottom: 6px;
+                        }
+                        .biz-carousel .carousel-indicators .active {
+                            background-color: #e0b727;
+                            border-color: #e0b727;
+                        }
+                        .biz-carousel .carousel-control {
+                            width: 8%;
+                            background-image: none;
                         }
                     </style>
-                    <div id="carousel-example-generic" class="carousel slide" data-ride="carousel">
-                        
-                        @*<img src="~/Images/startt.jpeg" />
-                         <hr/> <img src="~/Images/start.jpeg" />*@
+                    <div id="carousel-example-generic" class="carousel slide biz-carousel" data-ride="carousel" data-interval="4000">
+                        <ol class="carousel-indicators">
+                            <li data-target="#carousel-example-generic" data-slide-to="0" class="active"></li>
+                            <li data-target="#carousel-example-generic" data-slide-to="1"></li>
+                            <li data-target="#carousel-example-generic" data-slide-to="2"></li>
+                            <li data-target="#carousel-example-generic" data-slide-to="3"></li>
+                        </ol>
                         <div class="carousel-inner">
 
                             <div class="item active">
                                 <div class="carousel-content">
+                                    <img src="~/img/biz-slide-1.jpg" alt="Business &amp; Accounts Management" />
+                                    <div class="biz-caption">
+                                        <h4>Business &amp; Accounts Management</h4>
+                                        <p>Daily cash sheets, sales, purchases &amp; complete financial control.</p>
+                                    </div>
+                                </div>
+                            </div>
 
-                                    <img src="~/img/1.jpg" />
-                                </div>
-                            </div>
                             <div class="item">
                                 <div class="carousel-content">
-                                    <img src="~/img/2.jpg" />
+                                    <img src="~/img/biz-slide-2.jpg" alt="Real-Time Analytics &amp; Reports" />
+                                    <div class="biz-caption">
+                                        <h4>Real-Time Analytics &amp; Reports</h4>
+                                        <p>Live business insights, daily metrics &amp; instant Excel/PDF exports.</p>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="item">
-                                <div class="carousel-content">
-                                    <img src="~/img/3.jpg" />
-                                </div>
-                            </div>
-                            <div class="item">
-                                <div class="carousel-content">
 
-                                    <img src="~/img/4.jpg" />
+                            <div class="item">
+                                <div class="carousel-content">
+                                    <img src="~/img/biz-slide-3.jpg" alt="Smart Inventory &amp; Stock Control" />
+                                    <div class="biz-caption">
+                                        <h4>Smart Inventory &amp; Stock Control</h4>
+                                        <p>Track stock purchases, warehouse items, orders &amp; billing effortlessly.</p>
+                                    </div>
                                 </div>
                             </div>
+
+                            <div class="item">
+                                <div class="carousel-content">
+                                    <img src="~/img/biz-slide-4.jpg" alt="Customer &amp; Vendor General Ledger" />
+                                    <div class="biz-caption">
+                                        <h4>Customer &amp; Vendor General Ledger</h4>
+                                        <p>Verified GL tracking, party balances &amp; payment management.</p>
+                                    </div>
+                                </div>
+                            </div>
+
                         </div>
 
-                        <hr /> <img src="~/Img/5.jpg" />
-
+                        <a class="left carousel-control" href="#carousel-example-generic" data-slide="prev">
+                            <span class="icon-chevron-left" style="position:absolute; top:50%; left:35%; margin-top:-10px;"></span>
+                        </a>
+                        <a class="right carousel-control" href="#carousel-example-generic" data-slide="next">
+                            <span class="icon-chevron-right" style="position:absolute; top:50%; right:35%; margin-top:-10px;"></span>
+                        </a>
                     </div>
+
+                    <hr /> <img class="biz-banner-img" src="~/img/5.jpg" alt="Data Management Powered by Bitzenta" />
 
                 </div>
 
@@ -186,7 +260,7 @@
                 
                 <div class="block">
                     <div class="header">
-                        <h2><i class="widget-icon widget-icon-dark icon-group"> </i> Login To Bit Soft</h2>
+                        <h2><i class="widget-icon widget-icon-dark icon-group"> </i> Login To Bitzenta</h2>
                     </div>
                     <div class="content">
                         <center>
@@ -194,7 +268,7 @@
                                 <div class="head">
                                     <div class="user">
                                         <div class="info user-change">
-                                            <img src="img/example/user/dmitry_b.jpg" class="img-circle img-thumbnail" />
+                                            <img src="~/img/Logo.ico" alt="Bitzenta Logo" class="img-circle img-thumbnail" style="width: 78px; height: 78px; background: #ffffff; padding: 6px; object-fit: contain;" />
                                             <div class="user-change-button">
                                                 <span class="icon-off"></span>
                                             </div>
@@ -206,7 +280,7 @@
                                     @using (Html.BeginForm("Login", "Login", FormMethod.Post, new { @id = "validate", @class = "form" }))
                                     {
                                         <div class="form-row">
-                                            <h1>Bit Soft Login</h1>
+                                            <h1>Bitzenta Login</h1>
                                             <div class="col-md-12">
                                                 <div class="input-group">
                                                     <div class="shine-me input-group-addon">
@@ -286,10 +360,12 @@
         </div>
     </div>
     <script>
+        $(document).ready(function () {
+            $('#carousel-example-generic').carousel({ interval: 4000, pause: 'hover' });
+        });
         $(window).load(function () {
             $(".aa").delay(500).animate({ "opacity": "1" }, 500);
         });
-        
     </script>
 </body>
 </html>
