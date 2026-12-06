@@ -19,6 +19,20 @@
 
     <!-- Custom CSS -->
     <link href="~/css/cssnew/css/style.css" rel="stylesheet" />
+    <style>
+        .gl-topbar {
+            background: #fff;
+            border-radius: 14px;
+            padding: 10px 18px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .06);
+        }
+        @@media (min-width: 992px) {
+            .left-panel {
+                height: calc(100vh - 105px);
+            }
+        }
+    </style>
    
 </head>
 
@@ -49,7 +63,29 @@
 
 
     </script>
-    <div class="container-fluid py-4">
+    <div class="container-fluid py-3">
+
+        <div class="gl-topbar d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div class="d-flex align-items-center gap-2">
+                <a href="@Url.Action("Index", "Reports_Chart")" class="btn btn-sm btn-outline-primary rounded-pill px-3" title="Home Page">
+                    <i class="fa fa-home me-1"></i> Home
+                </a>
+                <a href="@Url.Action("Sale", "GLTransactionNew")" class="btn btn-sm btn-outline-secondary rounded-pill px-3" title="Go to Sale Ledger">
+                    <i class="fa fa-receipt me-1"></i> Sale Ledger
+                </a>
+                <span class="btn btn-sm btn-primary rounded-pill px-3 disabled" style="opacity: 1;">
+                    <i class="fa fa-cart-shopping me-1"></i> Purchase Ledger
+                </span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-light text-dark border rounded-pill px-3 py-2 fw-medium" title="Logged in user">
+                    <i class="fa fa-user-circle text-primary me-1"></i> @(Session["name"] ?? "User")
+                </span>
+                <a href="@Url.Action("Logout", "Login")" class="btn btn-sm btn-danger rounded-pill px-3" title="Logout">
+                    <i class="fa fa-right-from-bracket me-1"></i> Logout
+                </a>
+            </div>
+        </div>
 
         <div class="row g-4">
 
@@ -639,6 +675,33 @@
             $("#ToDate").val("");
             LoadLedger(selectedEmpId);
         }
+    </script>
+    <script>
+        (function () {
+            var maxIdleMs = 120 * 60 * 1000;
+            var pingIntervalMs = 5 * 60 * 1000;
+            var lastActivity = Date.now();
+            function markActivity() { lastActivity = Date.now(); }
+            ['mousemove', 'keydown', 'click', 'scroll', 'touchstart'].forEach(function (evt) {
+                document.addEventListener(evt, markActivity, true);
+            });
+            setInterval(function () {
+                if ((Date.now() - lastActivity) >= maxIdleMs) {
+                    window.location.href = '@Url.Action("Logout", "Login")';
+                    return;
+                }
+                if (window.fetch) {
+                    fetch('@Url.Action("KeepAlive", "Login")', { method: 'GET', credentials: 'same-origin' })
+                        .then(function (r) { return r.json(); })
+                        .then(function (data) {
+                            if (data && data.ok === false) {
+                                window.location.href = '@Url.Action("Index", "Login")';
+                            }
+                        })
+                        .catch(function () { });
+                }
+            }, pingIntervalMs);
+        })();
     </script>
 </body>
 

@@ -1,0 +1,273 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bitzenta - Business &amp; Accounts Software</title>
+    <link rel="icon" type="image/ico" href="~/img/Logo.ico" />
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+            background-color: #0b1320;
+            color: #ffffff;
+            overflow: hidden;
+        }
+
+        .splash-bg {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background:
+                radial-gradient(circle at 12% 18%, rgba(234, 88, 12, 0.24) 0%, rgba(234, 88, 12, 0) 42%),
+                radial-gradient(circle at 88% 85%, rgba(2, 132, 199, 0.30) 0%, rgba(2, 132, 199, 0) 48%),
+                linear-gradient(135deg, #0b1220 0%, #101b2e 50%, #091322 100%);
+            transition: opacity 0.35s ease;
+        }
+
+        .splash-bg.fade-out {
+            opacity: 0;
+        }
+
+        .splash-card {
+            width: 100%;
+            max-width: 410px;
+            background: rgba(24, 34, 50, 0.86);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 44px 36px 28px;
+            text-align: center;
+            box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            animation: cardEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        @@keyframes cardEnter {
+            from {
+                opacity: 0;
+                transform: translateY(16px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .logo-box {
+            width: 84px;
+            height: 84px;
+            margin: 0 auto 22px;
+            background: #ffffff;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            box-shadow: 0 0 32px rgba(245, 158, 11, 0.28), 0 10px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        .logo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            border-radius: 10px;
+        }
+
+        .brand-title {
+            margin: 0 0 6px;
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+
+        .brand-subtitle {
+            margin: 0 0 18px;
+            font-size: 13.5px;
+            font-weight: 400;
+            color: #94a3b8;
+            letter-spacing: 0.2px;
+        }
+
+        .edition-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(245, 158, 11, 0.13);
+            border: 1px solid rgba(245, 158, 11, 0.32);
+            color: #f59e0b;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .edition-badge svg {
+            width: 13px;
+            height: 13px;
+            flex-shrink: 0;
+            color: #fbbf24;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 28px 0 18px;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #f97316 0%, #fbbf24 45%, #38bdf8 100%);
+            transition: width 0.15s linear;
+        }
+
+        .splash-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .countdown-text {
+            font-size: 12px;
+            color: #94a3b8;
+            text-align: left;
+        }
+
+        .enter-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 15px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #e2e8f0;
+            font-size: 12px;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+        }
+
+        .enter-btn:hover {
+            background: rgba(56, 189, 248, 0.16);
+            border-color: rgba(56, 189, 248, 0.5);
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .enter-btn:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div id="splashRoot" class="splash-bg">
+        <div class="splash-card">
+            <div class="logo-box">
+                <img src="~/img/Logo.ico" alt="Bitzenta Logo" />
+            </div>
+
+            <h1 class="brand-title">Bitzenta</h1>
+            <p class="brand-subtitle">Next-Gen Business &amp; Accounts Intelligence</p>
+
+            <div class="edition-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                    <line x1="8" y1="6" x2="16" y2="6"></line>
+                    <line x1="8" y1="10" x2="8.01" y2="10"></line>
+                    <line x1="12" y1="10" x2="12.01" y2="10"></line>
+                    <line x1="16" y1="10" x2="16.01" y2="10"></line>
+                    <line x1="8" y1="14" x2="8.01" y2="14"></line>
+                    <line x1="12" y1="14" x2="12.01" y2="14"></line>
+                    <line x1="16" y1="14" x2="16.01" y2="14"></line>
+                    <line x1="8" y1="18" x2="8.01" y2="18"></line>
+                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                    <line x1="16" y1="18" x2="16.01" y2="18"></line>
+                </svg>
+                <span>ENTERPRISE EDITION</span>
+            </div>
+
+            <div class="progress-track">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+
+            <div class="splash-footer">
+                <span id="countdownText" class="countdown-text">Launching portal in 5s...</span>
+                <a id="enterNowBtn" href="@Url.Action("Index", "Login")" class="enter-btn">Enter Now &rarr;</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            var totalSeconds = 5;
+            var totalMs = totalSeconds * 1000;
+            var startTime = Date.now();
+            var loginUrl = '@Url.Action("Index", "Login")';
+            var redirected = false;
+
+            var progressEl = document.getElementById('progressFill');
+            var countdownEl = document.getElementById('countdownText');
+            var rootEl = document.getElementById('splashRoot');
+            var enterBtn = document.getElementById('enterNowBtn');
+
+            function goToLogin() {
+                if (redirected) return;
+                redirected = true;
+                progressEl.style.width = '100%';
+                rootEl.classList.add('fade-out');
+                setTimeout(function () {
+                    window.location.href = loginUrl;
+                }, 250);
+            }
+
+            enterBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                goToLogin();
+            });
+
+            var timer = setInterval(function () {
+                var elapsed = Date.now() - startTime;
+                var pct = Math.min(100, (elapsed / totalMs) * 100);
+                progressEl.style.width = pct.toFixed(1) + '%';
+
+                var remaining = Math.max(0, Math.ceil((totalMs - elapsed) / 1000));
+                countdownEl.textContent = remaining > 0
+                    ? 'Launching portal in ' + remaining + 's...'
+                    : 'Launching portal...';
+
+                if (elapsed >= totalMs) {
+                    clearInterval(timer);
+                    goToLogin();
+                }
+            }, 50);
+        })();
+    </script>
+</body>
+</html>

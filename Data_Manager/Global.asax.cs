@@ -24,6 +24,10 @@ namespace Data_Manager
             BundleConfig.RegisterBundles(BundleTable.Bundles);
             AuthConfig.RegisterAuth();
         }
+        protected void Session_Start(object sender, EventArgs e)
+        {
+            Session.Timeout = 120;
+        }
         protected void Session_End(object sender, EventArgs e)
         {
             // Write your Logic

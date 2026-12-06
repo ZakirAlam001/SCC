@@ -1826,6 +1826,7 @@
     <Content Include="Views\SaleDetails\Delete.cshtml" />
     <Content Include="Views\Stock\StockReport.cshtml" />
     <Content Include="Views\Login\Index.cshtml" />
+    <Content Include="Views\Login\Splash.cshtml" />
     <Content Include="Views\SaleMaster\Invoice.cshtml" />
     <Content Include="Views\Vendor\Index.cshtml" />
     <Content Include="Views\Vendor\Details.cshtml" />

@@ -12,6 +12,11 @@ namespace Data_Manager.Controllers
     {
         //
         // GET: /Login/
+        public ActionResult Splash()
+        {
+            return View();
+        }
+
         public ActionResult Start()
         {
             return View();
@@ -31,6 +36,7 @@ namespace Data_Manager.Controllers
                 tbl_User emp = db.tbl_User.Where(x => x.LoginID == Username && x.Password == Password && x.IsActive=="Y" ).FirstOrDefault();
                 if (emp != null)
                 {
+                    Session.Timeout = 120;
                     Session["employee"] = emp;
                     Session["UserID"] = emp.UserID;
                     Session["name"] = emp.UserName;
@@ -52,10 +58,23 @@ namespace Data_Manager.Controllers
             }
             return View("Index");
         }
+
+        public JsonResult KeepAlive()
+        {
+            if (Session["employee"] != null)
+            {
+                Session.Timeout = 120;
+                return Json(new { ok = true }, JsonRequestBehavior.AllowGet);
+            }
+            return Json(new { ok = false }, JsonRequestBehavior.AllowGet);
+        }
+
         public ActionResult Logout()
         {
             Session["employee"] = null;
-            return RedirectToAction("Index");
+            Session.Clear();
+            Session.Abandon();
+            return RedirectToAction("Splash");
         }
 
     }

@@ -437,17 +437,39 @@
         }
     </script>
 
-    @*<script>
-        //session end
-        var sessionTimeoutWarning = @Session.Timeout -1;
-            //alert(sessionTimeoutWarning);
-        var sTimeout = parseInt(sessionTimeoutWarning) * 60 * 1000;
-        setTimeout('SessionEnd()', sTimeout);
+    <script>
+        // Keep session alive on live IIS for up to 2 hours (120 mins) without triggering #loa spinner
+        (function () {
+            var maxIdleMs = 120 * 60 * 1000; // 2 hours
+            var pingIntervalMs = 5 * 60 * 1000; // Ping every 5 minutes
+            var lastActivity = Date.now();
 
-        function SessionEnd() {
-            window.location = "/Login/Logout";
-        }
-        </script>*@
+            function markActivity() {
+                lastActivity = Date.now();
+            }
+
+            ['mousemove', 'keydown', 'click', 'scroll', 'touchstart'].forEach(function (evt) {
+                document.addEventListener(evt, markActivity, true);
+            });
+
+            setInterval(function () {
+                if ((Date.now() - lastActivity) >= maxIdleMs) {
+                    window.location.href = '@Url.Action("Logout", "Login")';
+                    return;
+                }
+                if (window.fetch) {
+                    fetch('@Url.Action("KeepAlive", "Login")', { method: 'GET', credentials: 'same-origin' })
+                        .then(function (r) { return r.json(); })
+                        .then(function (data) {
+                            if (data && data.ok === false) {
+                                window.location.href = '@Url.Action("Index", "Login")';
+                            }
+                        })
+                        .catch(function () { });
+                }
+            }, pingIntervalMs);
+        })();
+    </script>
     <script>
 
     $(document).ready(function () {
