@@ -20,6 +20,7 @@ namespace Data_Manager.Models
             this.tbl_Payment_Rcv = new HashSet<tbl_Payment_Rcv>();
             this.tbl_SaleMaster = new HashSet<tbl_SaleMaster>();
             this.tbl_Account_Mst_Transaction = new HashSet<tbl_Account_Mst_Transaction>();
+            this.tbl_DataEntery = new HashSet<tbl_DataEntery>();
         }
     
         public int EmpID { get; set; }
@@ -46,5 +47,6 @@ namespace Data_Manager.Models
         public virtual ICollection<tbl_Payment_Rcv> tbl_Payment_Rcv { get; set; }
         public virtual ICollection<tbl_SaleMaster> tbl_SaleMaster { get; set; }
         public virtual ICollection<tbl_Account_Mst_Transaction> tbl_Account_Mst_Transaction { get; set; }
+        public virtual ICollection<tbl_DataEntery> tbl_DataEntery { get; set; }
     }
 }

@@ -13,7 +13,8 @@ function GetAllData(activedate,Mode) {
     }
     s = d.getDate() + '-' + d.toString().substr(4, 3) + '-' + d.getFullYear();
     $('#activedate').val(s);
-    GetData(1); GetData(2); GetData(3); GetData(4); GetData(5); GetData(6); GetData(7);
+    if (typeof ResetDailySummary === 'function') { ResetDailySummary(); }
+    GetData(1); GetData(2); GetData(3); GetData(4); GetData(5); GetData(6); GetData(7); GetData(8);
 }
 
 function GetData(Case) {
@@ -48,6 +49,9 @@ function GetData(Case) {
             }
             else if (Case == 7) {
                 LoanPayment(loadData)
+            }
+            else if (Case == 8) {
+                DataEnteryGrid(loadData);
             }
 
         })
@@ -462,6 +466,70 @@ function ExpenseAdd() {
         .fail(function (data) {
             $('.btn-base').css('background', 'red');
             alert("Invalid Selection or Error saving expense");
+        });
+}
+
+function DataEnterySave() {
+    var EmpID = parseInt($('.DEEmpID :selected').val() || $('.DEEmpID').val());
+    var Type = $('.DEType').val();
+    var TransactionDate = $('.DEDate').val();
+    var Weight = parseFloat($('.DEWeight').val());
+    var Rate = parseInt($('.DERate').val());
+    var Description = $('.DEDescription').val();
+
+    if (isNaN(EmpID) || EmpID <= 0) {
+        alert("Please select Name!");
+        $('.DEEmpID').focus();
+        return false;
+    }
+    if (!Type || Type.trim() === "") {
+        alert("Please enter Type!");
+        $('.DEType').focus();
+        return false;
+    }
+    if (!TransactionDate) {
+        alert("Please select Transaction Date!");
+        $('.DEDate').focus();
+        return false;
+    }
+    if (isNaN(Weight) || Weight <= 0) {
+        alert("Please enter a valid Weight (kg)!");
+        $('.DEWeight').focus();
+        return false;
+    }
+    if (isNaN(Rate) || Rate <= 0) {
+        alert("Please enter a valid Rate!");
+        $('.DERate').focus();
+        return false;
+    }
+    if (!Description || Description.trim() === "") {
+        alert("Please enter Description!");
+        $('.DEDescription').focus();
+        return false;
+    }
+
+    $.post('/DataEntery/QuickCreate', {
+        EmpID: EmpID,
+        Weight: Weight,
+        Rate: Rate,
+        Type: Type,
+        Description: Description,
+        TransactionDate: TransactionDate
+    })
+        .done(function (data) {
+            if (data && data.success) {
+                alert("Daily Data Entry Saved Successfully!");
+                $("#Searchmodel").find("input:not([readonly]), select").val("");
+                $("#Searchmodel").find(".OTotalAmount, .OVTotalAmount, .ORate, .OWeight, .OVRate, .OVWeight, .DEWeight, .DERate").val("0");
+                $('#Searchmodel').modal('hide');
+                GetData(8);
+            } else {
+                alert("Error saving data entry: " + (data && data.message ? data.message : "Unknown error"));
+            }
+        })
+        .fail(function () {
+            $('.btn-base').css('background', 'red');
+            alert("Invalid Selection or Error saving data entry");
         });
 }
 

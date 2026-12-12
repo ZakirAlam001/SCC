@@ -1,0 +1,190 @@
+@model IEnumerable<Data_Manager.Models.tbl_DataEntery>
+
+@{
+    ViewBag.Title = "Data Entry";
+}
+
+<div class="container">
+
+    <div class="row">
+        <div class="col-md-12">
+            <ol class="breadcrumb">
+                <li><a href="#">Modules</a></li>
+                <li><a href="#">Data Entry</a></li>
+            </ol>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+
+        </div>
+    </div><br />
+    @*Table List Item*@
+    <div class="row">
+        <div class="col-md-12">
+
+            <div class="block">
+                <div class="header">
+                    <h2><i class="widget-icon widget-icon-dark icon-list"> </i> Data Entry <small style="color:#e0b727; margin-left:8px;">(@(string.IsNullOrEmpty(Convert.ToString(ViewBag.FromDate)) ? "All" : ViewBag.FromDate) to @(string.IsNullOrEmpty(Convert.ToString(ViewBag.ToDate)) ? "All" : ViewBag.ToDate))</small></h2>
+                    <a title="Add New Record" href='@Url.Action("Create", "DataEntery")' style="float:right;" class="widget-icon widget-icon-dark"><i class="icon-plus"></i></a>
+                    <a title="Search / Filter" href="javascript:void(0);" data-toggle="modal" data-backdrop="static" data-target="#Searchmodel" style="float:right;" class="widget-icon widget-icon-dark"><i class="icon-search"></i></a>
+                    <a title="Reset (Last 30 Days)" href="@Url.Action("Index", "DataEntery")" style="float:right;" class="widget-icon widget-icon-dark"><i class="icon-refresh"></i></a>
+                </div>
+                <div class="content">
+                    <div class="table-responsive">
+                        <table id="myTable1" cellpadding="0" cellspacing="0" width="100%" class="table table-hover table-bordered table-striped sortable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Transaction Date</th>
+                                    <th>Name</th>
+                                    <th>Type</th>
+                                    <th>Rate</th>
+                                    <th>Weight (kg)</th>
+                                    <th>Description</th>
+                                    <th>Create By</th>
+                                    <th>Create Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>@item.DataEntery_ID</td>
+                                        <td>@(item.TransactionDate.HasValue ? item.TransactionDate.Value.ToString("dd-MMM-yyyy") : "")</td>
+                                        <td>@Html.DisplayFor(modelitem => item.tbl_Employee.Name)</td>
+                                        <td>@item.Type</td>
+                                        <td>@item.Rate</td>
+                                        <td>@item.Weight</td>
+                                        <td>@item.Description</td>
+                                        <td>@item.CreateBy</td>
+                                        <td>@item.CreateDate</td>
+                                        <td>
+                                            <a title="Edit" href="@Url.Action("Edit", "DataEntery", new { id = item.DataEntery_ID }) "><i class="icon-pencil widget-icon-xlarge"></i></a> |
+                                            <a title="Detail" href="@Url.Action("Details", "DataEntery", new { id = item.DataEntery_ID }) "><i class="icon-list widget-icon-xlarge"></i></a> |
+                                            <a title="Delete" href="@Url.Action("Delete", "DataEntery", new { id = item.DataEntery_ID }) "><i class="icon-trash widget-icon-xlarge"></i></a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th colspan="5" style="text-align:right;">Total Weight (kg):</th>
+                                    <th>@String.Format("{0:n2}", Model.Sum(a => a.Weight ?? 0)) kg</th>
+                                    <th colspan="4"></th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+<!-- Search Modal Start-->
+@using (Html.BeginForm("Index", "DataEntery", FormMethod.Post, new { @id = "searchForm" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+    <style>
+        .select2-drop, .select2-drop-mask, .ui-datepicker, #ui-datepicker-div {
+            z-index: 99999 !important;
+        }
+        #Searchmodel .modal-dialog {
+            position: relative !important;
+            left: auto !important;
+            right: auto !important;
+            width: 85% !important;
+            max-width: 820px !important;
+            margin: 30px auto !important;
+        }
+        #Searchmodel .select2-container {
+            width: 100% !important;
+        }
+    </style>
+
+    <div class="modal fade" id="Searchmodel" role="dialog" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header text-center">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                    <h4 class="modal-title" id="modalTitle"><i class="icon-search"></i> Search Data Entry</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="well">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="editor-label">
+                                    Name
+                                </div>
+                                <div class="editor-field">
+                                    @Html.DropDownList("EmpID", null, "All Names", new { @id = "EmpID", @class = "select2 form-control", @style = "width:100%;" })
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="editor-label">
+                                    From Date
+                                </div>
+                                <div class="editor-field">
+                                    <div class="input-group">
+                                        <div class="input-group-addon"><span class="icon-calendar-empty"></span></div>
+                                        <input name="fromdate" id="fromdate" type="text" class="datepicker1 form-control" value="@ViewBag.FromDate" autocomplete="off" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="editor-label">
+                                    To Date
+                                </div>
+                                <div class="editor-field">
+                                    <div class="input-group">
+                                        <div class="input-group-addon"><span class="icon-calendar-empty"></span></div>
+                                        <input name="todate" id="todate" type="text" class="datepicker1 form-control" value="@ViewBag.ToDate" autocomplete="off" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary btn-clean" id="btnSave"><i class="icon-search"></i> Search</button>
+                        <a href="@Url.Action("Index", "DataEntery")" class="btn btn-default">Reset</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<!-- Search Modal End-->
+
+<script>
+    $(document).ready(function () {
+        // Restore server-filtered / 30-day default dates after _Layout datepicker initialization
+        setTimeout(function () {
+            $('#fromdate').val('@ViewBag.FromDate');
+            $('#todate').val('@ViewBag.ToDate');
+        }, 100);
+
+        // Allow Select2 search input focus inside Bootstrap 3 modal
+        if ($.fn.modal && $.fn.modal.Constructor) {
+            $.fn.modal.Constructor.prototype.enforceFocus = function () { };
+        }
+
+        $('#Searchmodel').on('shown.bs.modal', function () {
+            if ($.fn.select2 && !$('#EmpID').data('select2')) {
+                $('#EmpID').select2({ width: '100%' });
+            }
+            $('#fromdate').val('@ViewBag.FromDate');
+            $('#todate').val('@ViewBag.ToDate');
+        });
+    });
+
+    $(window).on('load', function () {
+        $('#fromdate').val('@ViewBag.FromDate');
+        $('#todate').val('@ViewBag.ToDate');
+    });
+</script>

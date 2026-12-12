@@ -246,6 +246,25 @@
           <Property Name="CreateDate" Type="datetime" />
           <Property Name="CreateBy" Type="nvarchar" MaxLength="100" />
         </EntityType>
+        <EntityType Name="tbl_DataEntery">
+          <Key>
+            <PropertyRef Name="DataEntery_ID" />
+          </Key>
+          <Property Name="DataEntery_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EmpID" Type="int" />
+          <Property Name="Weight" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="Rate" Type="int" />
+          <Property Name="Type" Type="nvarchar" MaxLength="100" />
+          <Property Name="Description" Type="nvarchar" MaxLength="100" />
+          <Property Name="TransactionDate" Type="date" />
+          <Property Name="UserID" Type="int" />
+          <Property Name="IsDelete" Type="nvarchar" MaxLength="3" />
+          <Property Name="CreateDate" Type="datetime" />
+          <Property Name="UpdateDate" Type="datetime" />
+          <Property Name="CreateBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdateBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="Org_Id" Type="int" />
+        </EntityType>
         <EntityType Name="tbl_deposit_Amount">
           <Key>
             <PropertyRef Name="CashDepositId" />
@@ -835,6 +854,18 @@ warning 6002: The table/view 'POS_Nagori.dbo.tbl_Vendors_Mst_Transaction_Backup'
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_tbl_DataEntery_tbl_Employee">
+          <End Role="tbl_Employee" Type="Self.tbl_Employee" Multiplicity="0..1" />
+          <End Role="tbl_DataEntery" Type="Self.tbl_DataEntery" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbl_Employee">
+              <PropertyRef Name="EmpID" />
+            </Principal>
+            <Dependent Role="tbl_DataEntery">
+              <PropertyRef Name="EmpID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_tbl_Employee_tbl_Designation">
           <End Role="tbl_Designation" Type="Self.tbl_Designation" Multiplicity="0..1" />
           <End Role="tbl_Employee" Type="Self.tbl_Employee" Multiplicity="*" />
@@ -1134,6 +1165,7 @@ warning 6002: The table/view 'POS_Nagori.dbo.tbl_Vendors_Mst_Transaction_Backup'
           <EntitySet Name="tbl_Complain_apps" EntityType="Self.tbl_Complain_apps" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="tbl_Customer" EntityType="Self.tbl_Customer" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="tbl_daily_balance" EntityType="Self.tbl_daily_balance" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbl_DataEntery" EntityType="Self.tbl_DataEntery" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="tbl_deposit_Amount" EntityType="Self.tbl_deposit_Amount" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="tbl_Designation" EntityType="Self.tbl_Designation" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="tbl_Employee" EntityType="Self.tbl_Employee" Schema="dbo" store:Type="Tables" />
@@ -1213,6 +1245,10 @@ FROM [dbo].[tbl_Vendors_Mst_Transaction_Backup] AS [tbl_Vendors_Mst_Transaction_
           <AssociationSet Name="FK_tbl_Customer_tbl_Employee" Association="Self.FK_tbl_Customer_tbl_Employee">
             <End Role="tbl_Employee" EntitySet="tbl_Employee" />
             <End Role="tbl_Customer" EntitySet="tbl_Customer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tbl_DataEntery_tbl_Employee" Association="Self.FK_tbl_DataEntery_tbl_Employee">
+            <End Role="tbl_Employee" EntitySet="tbl_Employee" />
+            <End Role="tbl_DataEntery" EntitySet="tbl_DataEntery" />
           </AssociationSet>
           <AssociationSet Name="FK_tbl_Employee_tbl_Designation" Association="Self.FK_tbl_Employee_tbl_Designation">
             <End Role="tbl_Designation" EntitySet="tbl_Designation" />
@@ -1492,6 +1528,11 @@ FROM [dbo].[tbl_Vendors_Mst_Transaction_Backup] AS [tbl_Vendors_Mst_Transaction_
           <AssociationSet Name="FK_tbl_Loan_Transactions_tbl_LoanPerson" Association="db.FranchiseModel.FK_tbl_Loan_Transactions_tbl_LoanPerson">
             <End Role="tbl_LoanPerson" EntitySet="tbl_LoanPerson" />
             <End Role="tbl_Loan_Transactions" EntitySet="tbl_Loan_Transactions" />
+          </AssociationSet>
+          <EntitySet Name="tbl_DataEntery" EntityType="db.FranchiseModel.tbl_DataEntery" />
+          <AssociationSet Name="FK_tbl_DataEntery_tbl_Employee" Association="db.FranchiseModel.FK_tbl_DataEntery_tbl_Employee">
+            <End Role="tbl_Employee" EntitySet="tbl_Employee" />
+            <End Role="tbl_DataEntery" EntitySet="tbl_DataEntery" />
           </AssociationSet>
           </EntityContainer>
         <ComplexType Name="sp_helpdiagramdefinition_Result">
@@ -2417,6 +2458,7 @@ FROM [dbo].[tbl_Vendors_Mst_Transaction_Backup] AS [tbl_Vendors_Mst_Transaction_
           <NavigationProperty Name="tbl_Payment_Rcv" Relationship="db.FranchiseModel.FK_tbl_Payment_Rcv_tbl_Employee" FromRole="tbl_Employee" ToRole="tbl_Payment_Rcv" />
           <NavigationProperty Name="tbl_SaleMaster" Relationship="db.FranchiseModel.FK_tbl_SaleMaster_tbl_Employee" FromRole="tbl_Employee" ToRole="tbl_SaleMaster" />
           <NavigationProperty Name="tbl_Account_Mst_Transaction" Relationship="db.FranchiseModel.FK_tbl_Account_Mst_Transaction_tbl_Employee" FromRole="tbl_Employee" ToRole="tbl_Account_Mst_Transaction" />
+          <NavigationProperty Name="tbl_DataEntery" Relationship="db.FranchiseModel.FK_tbl_DataEntery_tbl_Employee" FromRole="tbl_Employee" ToRole="tbl_DataEntery" />
         </EntityType>
         <Association Name="FK_tbl_Customer_tbl_Employee">
           <End Type="db.FranchiseModel.tbl_Employee" Role="tbl_Employee" Multiplicity="0..1" />
@@ -2642,6 +2684,38 @@ FROM [dbo].[tbl_Vendors_Mst_Transaction_Backup] AS [tbl_Vendors_Mst_Transaction_
             </Principal>
             <Dependent Role="tbl_Loan_Transactions">
               <PropertyRef Name="LoanPersonID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="tbl_DataEntery">
+          <Key>
+            <PropertyRef Name="DataEntery_ID" />
+          </Key>
+          <Property Name="DataEntery_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EmpID" Type="Int32" />
+          <Property Name="Weight" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="Rate" Type="Int32" />
+          <Property Name="Type" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="TransactionDate" Type="DateTime" Precision="0" />
+          <Property Name="UserID" Type="Int32" />
+          <Property Name="IsDelete" Type="String" MaxLength="3" FixedLength="false" Unicode="true" />
+          <Property Name="CreateDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdateDate" Type="DateTime" Precision="3" />
+          <Property Name="CreateBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdateBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Org_Id" Type="Int32" />
+          <NavigationProperty Name="tbl_Employee" Relationship="db.FranchiseModel.FK_tbl_DataEntery_tbl_Employee" FromRole="tbl_DataEntery" ToRole="tbl_Employee" />
+        </EntityType>
+        <Association Name="FK_tbl_DataEntery_tbl_Employee">
+          <End Type="db.FranchiseModel.tbl_Employee" Role="tbl_Employee" Multiplicity="0..1" />
+          <End Type="db.FranchiseModel.tbl_DataEntery" Role="tbl_DataEntery" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbl_Employee">
+              <PropertyRef Name="EmpID" />
+            </Principal>
+            <Dependent Role="tbl_DataEntery">
+              <PropertyRef Name="EmpID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -3431,6 +3505,26 @@ FROM [dbo].[tbl_Vendors_Mst_Transaction_Backup] AS [tbl_Vendors_Mst_Transaction_
                 <ScalarProperty Name="Amount" ColumnName="Amount" />
                 <ScalarProperty Name="LoanPersonID" ColumnName="LoanPersonID" />
                 <ScalarProperty Name="LoanID" ColumnName="LoanID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_DataEntery">
+            <EntityTypeMapping TypeName="db.FranchiseModel.tbl_DataEntery">
+              <MappingFragment StoreEntitySet="tbl_DataEntery">
+                <ScalarProperty Name="Org_Id" ColumnName="Org_Id" />
+                <ScalarProperty Name="UpdateBy" ColumnName="UpdateBy" />
+                <ScalarProperty Name="CreateBy" ColumnName="CreateBy" />
+                <ScalarProperty Name="UpdateDate" ColumnName="UpdateDate" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="IsDelete" ColumnName="IsDelete" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="TransactionDate" ColumnName="TransactionDate" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="Rate" ColumnName="Rate" />
+                <ScalarProperty Name="Weight" ColumnName="Weight" />
+                <ScalarProperty Name="EmpID" ColumnName="EmpID" />
+                <ScalarProperty Name="DataEntery_ID" ColumnName="DataEntery_ID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

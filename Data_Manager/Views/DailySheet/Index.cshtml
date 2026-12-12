@@ -34,6 +34,10 @@
         max-height:122pt;
         height:122pt;
     }
+    #profitloss_wrapper {
+        height: auto !important;
+        max-height: none !important;
+    }
 
         /* Modal Centering & Big Size (overrides Bootstrap 3.0.0 left: 50% bug) */
     #Searchmodel .modal-dialog {
@@ -394,60 +398,82 @@
             </div>
         </div>
     </div>
-
-
-</div>
-<div class="row">
-
-    <div class="col-md-6">
+    <div class="col-md-4">
         <div class="block">
             <div class="header">
-                <h2><i class="widget-icon widget-icon-dark icon-list"> </i> Daily Profit and Lost  </h2>
+                <a onclick="showhide('.dataentery');" href="javascript:void(0);" data-toggle="modal" data-backdrop="static" data-target="#Searchmodel" style="float:right;" class="widget-icon widget-icon-dark"><i class="icon-plus"></i></a>
+                <a href="/DataEntery/Index" target="_blank" style="float:right;" title="Go to Detail" class="widget-icon widget-icon-dark"><i class="icon-location-arrow"></i></a>
+                <h2 onclick="GetData(8)"><i class="widget-icon widget-icon-dark icon-list"> </i> Daily Data Entry</h2>
             </div>
             <div class="content">
 
                 <div class="row ">
                     <div class="col-lg-12">
 
-                        <table border="1">
+                        <table id="dataenterylist" border="1">
                             <thead>
                                 <tr>
                                     <td>No.</td>
-                                    <td>Total Sale</td>
-                                    <td>Total Loan</td>
-                                    <td>Payment Send</td>
-                                    <td>Payment Recv</td>
-                                    <td>Total Expense</td>
-                                    <td>Proft & Loss</td>
+                                    <td>ID</td>
+                                    <td>Date</td>
+                                    <td>Name</td>
+                                    <td>Type</td>
+                                    <td>Rate</td>
+                                    <td>Weight(kg)</td>
+                                    <td>Description</td>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td>1</td>
-                                    <td>Gohar Pakwan</td>
-                                    <td>Counter</td>
-                                    <td>720</td>
-                                    <td>17</td>
-                                    <td>17</td>
-                                    <td>4400</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
                                 </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+</div>
+<div class="row">
+
+    <div class="col-md-12">
+        <div class="block">
+            <div class="header">
+                <h2><i class="widget-icon widget-icon-dark icon-list"> </i> Daily Profit and Lost</h2>
+            </div>
+            <div class="content">
+
+                <div class="row">
+                    <div class="col-lg-12">
+
+                        <table id="profitloss" border="1">
+                            <thead>
                                 <tr>
-                                    <td>2</td>
-                                    <td>Gohar Food</td>
-                                    <td>Boneless</td>
-                                    <td>720</td>
-                                    <td>17</td>
-                                    <td>17</td>
-                                    <td>8500</td>
+                                    <td>Daily Deposit (+)</td>
+                                    <td>Customer Order (+)</td>
+                                    <td>Vendor Order (-)</td>
+                                    <td>Loan DR (+)</td>
+                                    <td>Loan CR (-)</td>
+                                    <td>Daily Expense (-)</td>
+                                    <td>Payment Recv (+)</td>
+                                    <td>Payment Send (-)</td>
+                                    <td>Profit &amp; Loss</td>
                                 </tr>
+                            </thead>
+                            <tbody>
                                 <tr>
-                                    <td>3</td>
-                                    <td>Al Syed Pakwan</td>
-                                    <td>Karhai</td>
-                                    <td>720</td>
-                                    <td>17</td>
-                                    <td>17</td>
-                                    <td>5600</td>
+                                    <td colspan="9" style="text-align:center;">No Data</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -924,6 +950,66 @@
                             </div>
                         </div>
 
+                        <div class="row dataentery hide addform">
+                            <div class="block">
+                                <div class="header">
+                                    <h2><i class="widget-icon widget-icon-dark icon-plus"></i> Add Data Entry</h2>
+                                </div>
+                                <div class="content">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="editor-label">Name</div>
+                                            <div class="editor-field">
+                                                @Html.DropDownList("EmpID", null, "Select", new { @class = "validate[required] form-control DEEmpID" })
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="editor-label">Type</div>
+                                            <div class="editor-field">
+                                                <input class="validate[required] form-control DEType" type="text" placeholder="Enter Type" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="editor-label">Transaction Date</div>
+                                            <div class="editor-field">
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><i class="icon-calendar-empty"></i></span>
+                                                    <input class="DEDate datepicker1 validate[required] form-control hasDatepicker" type="text" value="" autocomplete="off" required>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row" style="margin-top: 10px;">
+                                        <div class="col-md-4">
+                                            <div class="editor-label">Weight (kg)</div>
+                                            <div class="editor-field">
+                                                <input class="validate[required] form-control DEWeight" type="number" step="0.01" value="0" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="editor-label">Rate</div>
+                                            <div class="editor-field">
+                                                <input class="validate[required] form-control DERate" type="number" value="0" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="editor-label">Description</div>
+                                            <div class="editor-field">
+                                                <input class="validate[required] form-control DEDescription" type="text" placeholder="Description" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12"><hr style="margin: 15px 0 10px 0;" /></div>
+                                        <div class="col-md-12 text-right">
+                                            <button type="button" class="btn btn-base" onclick="DataEnterySave();"><i class="icon-save"></i> Save</button>
+                                            <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </div>
@@ -959,7 +1045,7 @@
     $(".close, [data-dismiss=\"modal\"]").click(function () {
         $("#Searchmodel").find("input:not([readonly]), select").val("");
         $("#Searchmodel").find(".OTotalAmount, .OVTotalAmount").val("0");
-        $("#Searchmodel").find(".ORate, .OWeight, .OVRate, .OVWeight").val("0");
+        $("#Searchmodel").find(".ORate, .OWeight, .OVRate, .OVWeight, .DEWeight, .DERate").val("0");
     });
 </script>
 

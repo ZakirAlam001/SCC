@@ -208,6 +208,7 @@
     <Compile Include="Controllers\DailySheetController.cs" />
     <Compile Include="Controllers\DailyStockRemainingController.cs" />
     <Compile Include="Controllers\DesignationController.cs" />
+    <Compile Include="Controllers\DataEnteryController.cs" />
     <Compile Include="Controllers\Employee_SOController.cs" />
     <Compile Include="Controllers\ExpenseDetailController.cs" />
     <Compile Include="Controllers\GetDataController.cs" />
@@ -300,6 +301,9 @@
       <DependentUpon>DataModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\tbl_daily_balance.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\tbl_DataEntery.cs">
       <DependentUpon>DataModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\tbl_deposit_Amount.cs">
@@ -1788,6 +1792,11 @@
     <Content Include="Views\Loan_Transaction\Create.cshtml" />
     <Content Include="Views\Loan_Transaction\Edit.cshtml" />
     <Content Include="Views\Loan_Transaction\Delete.cshtml" />
+    <Content Include="Views\DataEntery\Index.cshtml" />
+    <Content Include="Views\DataEntery\Details.cshtml" />
+    <Content Include="Views\DataEntery\Create.cshtml" />
+    <Content Include="Views\DataEntery\Edit.cshtml" />
+    <Content Include="Views\DataEntery\Delete.cshtml" />
     <Content Include="Views\Employee_SO\Index.cshtml" />
     <Content Include="Views\Employee_SO\Details.cshtml" />
     <Content Include="Views\Employee_SO\Create.cshtml" />

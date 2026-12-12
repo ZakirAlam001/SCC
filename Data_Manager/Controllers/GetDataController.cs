@@ -79,6 +79,40 @@ namespace Data_Manager.Controllers
                 var result = db.Database.SqlQuery<Resultset>("dbo.GetResults_ForDailySheets @CaseID,@date", CaseID, Date).ToList();
                 return Json(result, JsonRequestBehavior.AllowGet);
             }
+            else if (Case == 8)
+            {
+                // Data Entry
+                int orgId = Convert.ToInt32(Session["Org_Code"]);
+                var rawList = db.tbl_DataEntery
+                    .Where(a => (a.IsDelete == null || a.IsDelete == "No" || a.IsDelete == "N")
+                        && (orgId == 1 || a.Org_Id == orgId)
+                        && EntityFunctions.TruncateTime(a.TransactionDate) == date)
+                    .OrderByDescending(a => a.DataEntery_ID)
+                    .Select(a => new
+                    {
+                        DataEntery_ID = a.DataEntery_ID,
+                        CustomerName = a.tbl_Employee != null ? a.tbl_Employee.Name : "",
+                        Weight = a.Weight ?? 0,
+                        Rate = a.Rate ?? 0,
+                        Type = a.Type ?? "",
+                        Description = a.Description ?? "",
+                        TransactionDate = a.TransactionDate
+                    })
+                    .ToList();
+
+                var result = rawList.Select(a => new
+                {
+                    a.DataEntery_ID,
+                    a.CustomerName,
+                    a.Weight,
+                    a.Rate,
+                    a.Type,
+                    a.Description,
+                    Date = a.TransactionDate.HasValue ? a.TransactionDate.Value.ToString("dd-MMM-yyyy") : ""
+                }).ToList();
+
+                return Json(result, JsonRequestBehavior.AllowGet);
+            }
             return null;
 
         }

@@ -73,6 +73,8 @@
         <EntityTypeShape EntityType="db.FranchiseModel.tbl_deposit_Amount" Width="1.5" PointX="19.375" PointY="0.75" />
         <EntityTypeShape EntityType="db.FranchiseModel.tbl_Loan_Transactions" Width="1.5" PointX="12" PointY="37.75" />
         <AssociationConnector Association="db.FranchiseModel.FK_tbl_Loan_Transactions_tbl_LoanPerson" />
+        <EntityTypeShape EntityType="db.FranchiseModel.tbl_DataEntery" Width="1.5" PointX="5.25" PointY="23" />
+        <AssociationConnector Association="db.FranchiseModel.FK_tbl_DataEntery_tbl_Employee" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
