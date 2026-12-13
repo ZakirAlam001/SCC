@@ -246,6 +246,31 @@
           <Property Name="CreateDate" Type="datetime" />
           <Property Name="CreateBy" Type="nvarchar" MaxLength="100" />
         </EntityType>
+        <EntityType Name="tbl_daily_profit_loss">
+          <Key>
+            <PropertyRef Name="daily_profit_loss_ID" />
+          </Key>
+          <Property Name="daily_profit_loss_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="customer_order" Type="decimal" Precision="15" Scale="2" />
+          <Property Name="loan_cr" Type="decimal" Precision="15" Scale="2" />
+          <Property Name="payment_send" Type="decimal" Precision="15" Scale="2" />
+          <Property Name="daily_deposit" Type="decimal" Precision="15" Scale="2" />
+          <Property Name="vendor_order" Type="decimal" Precision="15" Scale="2" />
+          <Property Name="loan_dr" Type="decimal" Precision="15" Scale="2" />
+          <Property Name="daily_expense" Type="decimal" Precision="15" Scale="2" />
+          <Property Name="payment_recv" Type="decimal" Precision="15" Scale="2" />
+          <Property Name="total_plus" Type="decimal" Precision="15" Scale="2" />
+          <Property Name="total_minus" Type="decimal" Precision="15" Scale="2" />
+          <Property Name="net_profit" Type="decimal" Precision="15" Scale="2" />
+          <Property Name="TransactionDate" Type="date" />
+          <Property Name="UserID" Type="int" />
+          <Property Name="IsDelete" Type="nvarchar" MaxLength="3" />
+          <Property Name="CreateDate" Type="datetime" />
+          <Property Name="UpdateDate" Type="datetime" />
+          <Property Name="CreateBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdateBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="Org_Id" Type="int" />
+        </EntityType>
         <EntityType Name="tbl_DataEntery">
           <Key>
             <PropertyRef Name="DataEntery_ID" />
@@ -1165,6 +1190,7 @@ warning 6002: The table/view 'POS_Nagori.dbo.tbl_Vendors_Mst_Transaction_Backup'
           <EntitySet Name="tbl_Complain_apps" EntityType="Self.tbl_Complain_apps" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="tbl_Customer" EntityType="Self.tbl_Customer" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="tbl_daily_balance" EntityType="Self.tbl_daily_balance" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbl_daily_profit_loss" EntityType="Self.tbl_daily_profit_loss" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="tbl_DataEntery" EntityType="Self.tbl_DataEntery" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="tbl_deposit_Amount" EntityType="Self.tbl_deposit_Amount" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="tbl_Designation" EntityType="Self.tbl_Designation" Schema="dbo" store:Type="Tables" />
@@ -1534,6 +1560,7 @@ FROM [dbo].[tbl_Vendors_Mst_Transaction_Backup] AS [tbl_Vendors_Mst_Transaction_
             <End Role="tbl_Employee" EntitySet="tbl_Employee" />
             <End Role="tbl_DataEntery" EntitySet="tbl_DataEntery" />
           </AssociationSet>
+          <EntitySet Name="tbl_daily_profit_loss" EntityType="db.FranchiseModel.tbl_daily_profit_loss" />
           </EntityContainer>
         <ComplexType Name="sp_helpdiagramdefinition_Result">
           <Property Type="Int32" Name="version" Nullable="true" />
@@ -2719,6 +2746,31 @@ FROM [dbo].[tbl_Vendors_Mst_Transaction_Backup] AS [tbl_Vendors_Mst_Transaction_
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="tbl_daily_profit_loss">
+          <Key>
+            <PropertyRef Name="daily_profit_loss_ID" />
+          </Key>
+          <Property Name="daily_profit_loss_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="customer_order" Type="Decimal" Precision="15" Scale="2" />
+          <Property Name="loan_cr" Type="Decimal" Precision="15" Scale="2" />
+          <Property Name="payment_send" Type="Decimal" Precision="15" Scale="2" />
+          <Property Name="daily_deposit" Type="Decimal" Precision="15" Scale="2" />
+          <Property Name="vendor_order" Type="Decimal" Precision="15" Scale="2" />
+          <Property Name="loan_dr" Type="Decimal" Precision="15" Scale="2" />
+          <Property Name="daily_expense" Type="Decimal" Precision="15" Scale="2" />
+          <Property Name="payment_recv" Type="Decimal" Precision="15" Scale="2" />
+          <Property Name="total_plus" Type="Decimal" Precision="15" Scale="2" />
+          <Property Name="total_minus" Type="Decimal" Precision="15" Scale="2" />
+          <Property Name="net_profit" Type="Decimal" Precision="15" Scale="2" />
+          <Property Name="TransactionDate" Type="DateTime" Precision="0" />
+          <Property Name="UserID" Type="Int32" />
+          <Property Name="IsDelete" Type="String" MaxLength="3" FixedLength="false" Unicode="true" />
+          <Property Name="CreateDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdateDate" Type="DateTime" Precision="3" />
+          <Property Name="CreateBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdateBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Org_Id" Type="Int32" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -3525,6 +3577,32 @@ FROM [dbo].[tbl_Vendors_Mst_Transaction_Backup] AS [tbl_Vendors_Mst_Transaction_
                 <ScalarProperty Name="Weight" ColumnName="Weight" />
                 <ScalarProperty Name="EmpID" ColumnName="EmpID" />
                 <ScalarProperty Name="DataEntery_ID" ColumnName="DataEntery_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_daily_profit_loss">
+            <EntityTypeMapping TypeName="db.FranchiseModel.tbl_daily_profit_loss">
+              <MappingFragment StoreEntitySet="tbl_daily_profit_loss">
+                <ScalarProperty Name="Org_Id" ColumnName="Org_Id" />
+                <ScalarProperty Name="UpdateBy" ColumnName="UpdateBy" />
+                <ScalarProperty Name="CreateBy" ColumnName="CreateBy" />
+                <ScalarProperty Name="UpdateDate" ColumnName="UpdateDate" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="IsDelete" ColumnName="IsDelete" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="TransactionDate" ColumnName="TransactionDate" />
+                <ScalarProperty Name="net_profit" ColumnName="net_profit" />
+                <ScalarProperty Name="total_minus" ColumnName="total_minus" />
+                <ScalarProperty Name="total_plus" ColumnName="total_plus" />
+                <ScalarProperty Name="payment_recv" ColumnName="payment_recv" />
+                <ScalarProperty Name="daily_expense" ColumnName="daily_expense" />
+                <ScalarProperty Name="loan_dr" ColumnName="loan_dr" />
+                <ScalarProperty Name="vendor_order" ColumnName="vendor_order" />
+                <ScalarProperty Name="daily_deposit" ColumnName="daily_deposit" />
+                <ScalarProperty Name="payment_send" ColumnName="payment_send" />
+                <ScalarProperty Name="loan_cr" ColumnName="loan_cr" />
+                <ScalarProperty Name="customer_order" ColumnName="customer_order" />
+                <ScalarProperty Name="daily_profit_loss_ID" ColumnName="daily_profit_loss_ID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

@@ -3,6 +3,30 @@ const d = new Date();
 s = d.getDate() + '-' + d.toString().substr(4, 3) + '-' + d.getFullYear();
 $('#activedate').val(s);
 
+// ===== Professional Toast Alerts =====
+function showToast(message, type) {
+    type = type || 'success';
+    var icons = { success: '&#10003;', error: '&#10007;', warning: '!', info: 'i' };
+    var toast = $('<div class="ds-toast ' + type + '"></div>');
+    toast.html('<span class="ds-toast-icon">' + (icons[type] || '&#10003;') + '</span><span>' + message + '</span>');
+    $('body').append(toast);
+    setTimeout(function () { toast.addClass('show'); }, 10);
+    setTimeout(function () {
+        toast.removeClass('show');
+        setTimeout(function () { toast.remove(); }, 400);
+    }, 3500);
+}
+
+// Override native alert() -> styled toast with auto type detection
+function alert(msg) {
+    var m = String(msg || '');
+    var type = 'info';
+    if (/success/i.test(m)) type = 'success';
+    else if (/please|select|enter|invalid/i.test(m)) type = 'warning';
+    else if (/error|fail|salections/i.test(m)) type = 'error';
+    showToast(m, type);
+}
+
 
 function GetAllData(activedate,Mode) {
     const d = new Date(activedate);
@@ -221,9 +245,9 @@ function VendorSave() {
 
     $.post('/Stock/PurchaseSave', { Details: details, Master: master })
         .done(function (data) {
-            alert("Daily Vendor Order Saved Successfully!");
+            showToast("Daily Vendor Order Saved Successfully!", 'success');
             $('#Searchmodel').modal('hide');
-            location.reload();
+            GetData(3);
             printYes();
         })
         .fail(function (data) {

@@ -303,6 +303,9 @@
     <Compile Include="Models\tbl_daily_balance.cs">
       <DependentUpon>DataModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\tbl_daily_profit_loss.cs">
+      <DependentUpon>DataModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\tbl_DataEntery.cs">
       <DependentUpon>DataModel.tt</DependentUpon>
     </Compile>

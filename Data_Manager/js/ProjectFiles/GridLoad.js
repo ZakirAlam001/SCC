@@ -27,41 +27,63 @@ function fmtSigned(val, isPositive) {
 }
 
 function UpdateProfitLossGrid() {
-    var tbody = $('#profitloss tbody');
-    if (tbody.length === 0) return;
-    tbody.empty();
+    var container = $('#profitloss');
+    if (container.length === 0) return;
 
-    var totalPlus = dailySummary.deposit + dailySummary.customerOrder + dailySummary.loanDr + dailySummary.paymentRecv;
-    var totalMinus = dailySummary.vendorOrder + dailySummary.loanCr + dailySummary.expense + dailySummary.paymentSend;
+    var totalPlus = dailySummary.customerOrder + dailySummary.loanCr + dailySummary.paymentSend;
+    var totalMinus = dailySummary.deposit + dailySummary.vendorOrder + dailySummary.loanDr + dailySummary.expense + dailySummary.paymentRecv;
     var net = totalPlus - totalMinus;
 
-    var plusStyle = 'color:#15803d; font-weight:bold; background:#dcfce7; text-align:center;';
-    var minusStyle = 'color:#b91c1c; font-weight:bold; background:#fee2e2; text-align:center;';
+    function fmtAmt(val) {
+        return Math.abs(parseFloat(val) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    var plusItems = [
+        { label: 'Customer Order', val: dailySummary.customerOrder },
+        { label: 'Loan CR', val: dailySummary.loanCr },
+        { label: 'Payment Send', val: dailySummary.paymentSend }
+    ];
+    var minusItems = [
+        { label: 'Daily Deposit', val: dailySummary.deposit },
+        { label: 'Vendor Order', val: dailySummary.vendorOrder },
+        { label: 'Loan DR', val: dailySummary.loanDr },
+        { label: 'Daily Expense', val: dailySummary.expense },
+        { label: 'Payment Recv', val: dailySummary.paymentRecv }
+    ];
+
+    function itemHtml(label, val, isPlus) {
+        var color = isPlus ? '#15803d' : '#b91c1c';
+        var sign = isPlus ? '+ ' : '- ';
+        return '<div class="pl-item"><span>' + label + '</span><span class="pl-val" style="color:' + color + ';">' + sign + fmtAmt(val) + '</span></div>';
+    }
+
+    var plusHtml = '';
+    plusItems.forEach(function (it) { plusHtml += itemHtml(it.label, it.val, true); });
+    var minusHtml = '';
+    minusItems.forEach(function (it) { minusHtml += itemHtml(it.label, it.val, false); });
+
     var netIsProfit = net >= 0;
     var netStyle = netIsProfit
-        ? 'color:#14532d; font-weight:bold; font-size:14px; background:#86efac; text-align:center;'
-        : 'color:#7f1d1d; font-weight:bold; font-size:14px; background:#fca5a5; text-align:center;';
+        ? 'color:#fff; background:linear-gradient(135deg,#22c55e,#15803d);'
+        : 'color:#fff; background:linear-gradient(135deg,#ef4444,#b91c1c);';
 
-    var row = '<tr>' +
-        '<td style="' + plusStyle + '">' + fmtSigned(dailySummary.deposit, true) + '</td>' +
-        '<td style="' + plusStyle + '">' + fmtSigned(dailySummary.customerOrder, true) + '</td>' +
-        '<td style="' + minusStyle + '">' + fmtSigned(dailySummary.vendorOrder, false) + '</td>' +
-        '<td style="' + plusStyle + '">' + fmtSigned(dailySummary.loanDr, true) + '</td>' +
-        '<td style="' + minusStyle + '">' + fmtSigned(dailySummary.loanCr, false) + '</td>' +
-        '<td style="' + minusStyle + '">' + fmtSigned(dailySummary.expense, false) + '</td>' +
-        '<td style="' + plusStyle + '">' + fmtSigned(dailySummary.paymentRecv, true) + '</td>' +
-        '<td style="' + minusStyle + '">' + fmtSigned(dailySummary.paymentSend, false) + '</td>' +
-        '<td style="' + netStyle + '">' + fmtSigned(net, netIsProfit) + (netIsProfit ? ' (Profit)' : ' (Loss)') + '</td>' +
-        '</tr>';
-
-    var footerRow = '<tr class="ffooter">' +
-        '<td colspan="4" style="color:#15803d; font-weight:bold;">Total Plus (+): + ' + totalPlus.toFixed(2) + '</td>' +
-        '<td colspan="4" style="color:#b91c1c; font-weight:bold;">Total Minus (-): - ' + totalMinus.toFixed(2) + '</td>' +
-        '<td style="' + netStyle + '">' + fmtSigned(net, netIsProfit) + '</td>' +
-        '</tr>';
-
-    tbody.append(row);
-    tbody.append(footerRow);
+    container.html(
+        '<div class="pl-grid">' +
+            '<div class="pl-panel pl-plus-panel">' +
+                '<div class="pl-panel-title" style="color:#15803d;">(+) Profit Side</div>' +
+                plusHtml +
+                '<div class="pl-total" style="color:#15803d;">Total Plus: + ' + fmtAmt(totalPlus) + '</div>' +
+            '</div>' +
+            '<div class="pl-panel pl-minus-panel">' +
+                '<div class="pl-panel-title" style="color:#b91c1c;">(-) Loss Side</div>' +
+                minusHtml +
+                '<div class="pl-total" style="color:#b91c1c;">Total Minus: - ' + fmtAmt(totalMinus) + '</div>' +
+            '</div>' +
+        '</div>' +
+        '<div class="pl-net" style="' + netStyle + '">' +
+            (netIsProfit ? '+ ' : '- ') + fmtAmt(net) + ' (' + (netIsProfit ? 'Profit' : 'Loss') + ')' +
+        '</div>'
+    );
 }
 
 $(document).ready(function () {

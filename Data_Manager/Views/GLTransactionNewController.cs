@@ -94,6 +94,10 @@ namespace Data_Manager.Views
         }
         public ActionResult Purchase()
         {
+            int orgId = Convert.ToInt32(Session["Org_Code"]);
+            var org = db.tbl_Orgcode.FirstOrDefault(a => a.Org_Id == orgId);
+            ViewBag.OrgName = org != null && !string.IsNullOrEmpty(org.Name) ? org.Name : "Bitzenta Business";
+            ViewBag.OrgPhone = org != null ? (org.Cell ?? org.Phone ?? "") : "";
             return View();
         }
         public JsonResult GetPartyHeader(int empId)

@@ -33,6 +33,60 @@
                 height: calc(100vh - 105px);
             }
         }
+
+        /* ===== Premium Compact Icon Buttons ===== */
+        .gl-icon-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            border: none;
+            font-size: 15px;
+            color: #fff;
+            cursor: pointer;
+            transition: all .25s cubic-bezier(.4,0,.2,1);
+            box-shadow: 0 4px 12px rgba(0,0,0,.15);
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+        .gl-icon-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(0,0,0,.22);
+            color: #fff;
+        }
+        .gl-icon-btn:active {
+            transform: translateY(0) scale(.94);
+        }
+        .gl-icon-btn.orange { background: linear-gradient(135deg,#ff9a3d,#ff6b00); }
+        .gl-icon-btn.blue   { background: linear-gradient(135deg,#42a5f5,#1565c0); }
+        .gl-icon-btn.green  { background: linear-gradient(135deg,#66bb6a,#2e7d32); }
+        .gl-icon-btn.red    { background: linear-gradient(135deg,#ef5350,#c62828); }
+        .gl-icon-btn.gray   { background: linear-gradient(135deg,#90a4ae,#546e7a); }
+        .gl-icon-btn.purple { background: linear-gradient(135deg,#ab47bc,#6a1b9a); }
+
+        .gl-icon-btn.wide {
+            width: 100%;
+            height: 40px;
+            border-radius: 12px;
+            font-size: 15px;
+        }
+
+        /* Compact date inputs to match icon buttons */
+        .gl-date-input {
+            height: 38px;
+            padding: 4px 10px;
+            font-size: 12px;
+            border-radius: 12px;
+            border: 1px solid #dee2e6;
+            background: #fff;
+        }
+        .gl-date-input:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 3px rgba(13,110,253,.12);
+            outline: none;
+        }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/exceljs/dist/exceljs.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/file-saver/dist/FileSaver.min.js"></script>
@@ -77,7 +131,7 @@
                 <a href="@Url.Action("Index", "Reports_Chart")" class="btn btn-sm btn-outline-primary rounded-pill px-3" title="Home Page">
                     <i class="fa fa-home me-1"></i> Home
                 </a>
-                <span class="btn btn-sm btn-primary rounded-pill px-3 disabled" style="opacity: 1;">
+                <span class="btn btn-sm btn-primary rounded-pill px-3 disabled" style="opacity: 1;" title="Sale Ledger - Current Page">
                     <i class="fa fa-receipt me-1"></i> Sale Ledger
                 </span>
                 <a href="@Url.Action("Purchase", "GLTransactionNew")" class="btn btn-sm btn-outline-secondary rounded-pill px-3" title="Go to Purchase Ledger">
@@ -147,10 +201,16 @@
             <div class="col-lg-7 col-xl-8">
 
                 <div class="right-panel">
-                    <div style="float: right;">
-                        <a href="/Employee_SO/Create" class="btn btn-add"><i class="fa fa-plus"> </i> Add Party </a>
-                        <a href="/Payments/Create" class="btn btn-add">  <i class="fa fa-plus"> </i> Payment </a>
-                        <a href="/SaleMaster/Create" class="btn btn-add"><i class="fa fa-plus"> </i>Add Sale </a>
+                    <div class="d-flex gap-2" style="float: right;">
+                        <a href="/Employee_SO/Create" class="gl-icon-btn orange" title="Add New Party">
+                            <i class="fa fa-user-plus"></i>
+                        </a>
+                        <a href="/Payments/Create" class="gl-icon-btn blue" title="Add Payment">
+                            <i class="fa fa-money-bill-wave"></i>
+                        </a>
+                        <a href="/SaleMaster/Create" class="gl-icon-btn green" title="Add New Sale">
+                            <i class="fa fa-cart-plus"></i>
+                        </a>
                     </div>
 
                     <div class="ledger-header">
@@ -232,34 +292,23 @@
 
                     <div class="ledger-table mt-4 tblheight">
 
-                        <div class="row mb-3 g-2">
-                            <div class="col-md-2">
-                                <input type="date" id="FromDate" class="form-control">
-                            </div>
-                            <div class="col-md-2">
-                                <input type="date" id="ToDate" class="form-control">
-                            </div>
-                            <div class="col-md-2">
-                                <button class="btn btn-primary w-100" onclick="LoadLedger(selectedEmpId)">
-                                    <i class="fa fa-filter"></i> Filter
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                            <input type="date" id="FromDate" class="form-control gl-date-input" style="width:auto;" title="From Date">
+                            <input type="date" id="ToDate" class="form-control gl-date-input" style="width:auto;" title="To Date">
+                            <div class="ms-auto d-flex gap-2">
+                                <button class="gl-icon-btn blue" onclick="LoadLedger(selectedEmpId)" title="Filter Ledger">
+                                    <i class="fa fa-filter"></i>
+                                </button>
+                                <button class="gl-icon-btn gray" onclick="ClearFilter()" title="Clear Filters">
+                                    <i class="fa fa-refresh"></i>
+                                </button>
+                                <button class="gl-icon-btn green" onclick="exportToExcel()" title="Export to Excel">
+                                    <i class="fa fa-file-excel"></i>
+                                </button>
+                                <button class="gl-icon-btn red" onclick="exportToPDF()" title="Export to PDF">
+                                    <i class="fa fa-file-pdf"></i>
                                 </button>
                             </div>
-                            <div class="col-md-2">
-                                <button class="btn btn-secondary w-100" onclick="ClearFilter()">
-                                    <i class="fa fa-refresh"></i> Clear
-                                </button>
-                            </div>
-                            <div class="col-md-2">
-                                <button class="btn btn-success w-100" onclick="exportToExcel()">
-                                    <i class="fa fa-file-excel"></i> Excel
-                                </button>
-                            </div>
-                            <div class="col-md-2">
-                                <button class="btn btn-danger w-100" onclick="exportToPDF()">
-                                    <i class="fa fa-file-pdf"></i> PDF
-                                </button>
-                            </div>
-
                         </div>
 
                         <table class="table table-hover align-middle table-sm">
@@ -864,9 +913,8 @@
             // Download
             const buffer = await workbook.xlsx.writeBuffer();
             const today = new Date();
-            const formattedDate = today.getFullYear() + '-' +
-                String(today.getMonth() + 1).padStart(2, '0') + '-' +
-                String(today.getDate()).padStart(2, '0');
+            const fileMonths = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            const formattedDate = ("0" + today.getDate()).slice(-2) + "-" + fileMonths[today.getMonth()] + "-" + today.getFullYear();
             // Remove invalid filename characters
             fileName = fileName.replace(/[\\/:*?"<>|]/g, '_');
 
@@ -892,7 +940,7 @@
             var d = new Date(val + 'T00:00:00');
             if (isNaN(d.getTime())) return val;
             var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-            return ("0" + d.getDate()).slice(-2) + " " + months[d.getMonth()] + " " + String(d.getFullYear()).slice(-2);
+            return ("0" + d.getDate()).slice(-2) + "-" + months[d.getMonth()] + "-" + d.getFullYear();
         }
 
         function fmtJsonShortDate(jsonDate) {
@@ -901,7 +949,7 @@
             if (isNaN(timestamp)) return '';
             var d = new Date(timestamp);
             var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-            return ("0" + d.getDate()).slice(-2) + " " + months[d.getMonth()] + " " + String(d.getFullYear()).slice(-2);
+            return ("0" + d.getDate()).slice(-2) + "-" + months[d.getMonth()] + "-" + d.getFullYear();
         }
 
         async function exportToPDF() {
@@ -1129,9 +1177,8 @@
                 }
 
                 var today = new Date();
-                var dateStamp = today.getFullYear() + '-' +
-                    String(today.getMonth() + 1).padStart(2, '0') + '-' +
-                    String(today.getDate()).padStart(2, '0');
+                var pdfMonths = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+                var dateStamp = ("0" + today.getDate()).slice(-2) + "-" + pdfMonths[today.getMonth()] + "-" + today.getFullYear();
                 var safeName = partyName.replace(/[\\/:*?"<>|]/g, '_');
                 pdf.save(safeName + '_Statement_' + dateStamp + '.pdf');
             } catch (err) {

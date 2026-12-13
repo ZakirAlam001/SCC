@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Entity;
+using System.Data.Objects;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
@@ -16,9 +17,64 @@ namespace Data_Manager.Controllers
         //
         // GET: /DailyDeposit/
 
-        public ActionResult Index()
+        public ActionResult Index(string fromdate = "", string todate = "", string depositType = "")
         {
-            return View(db.tbl_deposit_Amount.ToList());
+            int id = Convert.ToInt32(Session["Org_Code"]);
+            var query = db.tbl_deposit_Amount
+                .Where(a => a.IsDelete == null || a.IsDelete == "No" || a.IsDelete == "N");
+
+            if (id != 1)
+            {
+                query = query.Where(a => a.Org_Id == id);
+            }
+
+            bool isDefaultLoad = string.IsNullOrWhiteSpace(fromdate) && string.IsNullOrWhiteSpace(todate) && string.IsNullOrWhiteSpace(depositType);
+            if (isDefaultLoad)
+            {
+                DateTime defaultFrom = DateTime.Now.Date.AddMonths(-6);
+                DateTime defaultTo = DateTime.Now.Date;
+                query = query.Where(a => a.Date != null
+                    && EntityFunctions.TruncateTime(a.Date) >= defaultFrom
+                    && EntityFunctions.TruncateTime(a.Date) <= defaultTo);
+                ViewBag.FromDate = defaultFrom.ToString("dd-MMM-yyyy");
+                ViewBag.ToDate = defaultTo.ToString("dd-MMM-yyyy");
+            }
+            else
+            {
+                DateTime parsedFrom;
+                if (!string.IsNullOrWhiteSpace(fromdate) && DateTime.TryParse(fromdate, out parsedFrom))
+                {
+                    DateTime fromOnly = parsedFrom.Date;
+                    query = query.Where(a => a.Date != null && EntityFunctions.TruncateTime(a.Date) >= fromOnly);
+                }
+
+                DateTime parsedTo;
+                if (!string.IsNullOrWhiteSpace(todate) && DateTime.TryParse(todate, out parsedTo))
+                {
+                    DateTime toOnly = parsedTo.Date;
+                    query = query.Where(a => a.Date != null && EntityFunctions.TruncateTime(a.Date) <= toOnly);
+                }
+
+                if (!string.IsNullOrWhiteSpace(depositType))
+                {
+                    query = query.Where(a => a.DepositType == depositType);
+                }
+
+                ViewBag.FromDate = fromdate;
+                ViewBag.ToDate = todate;
+            }
+
+            var types = db.tbl_deposit_Amount
+                .Where(a => a.DepositType != null && a.DepositType != "")
+                .Select(a => a.DepositType)
+                .Distinct()
+                .OrderBy(t => t)
+                .ToList();
+            ViewBag.DepositTypes = new SelectList(
+                types.Select(t => new { Value = t, Text = t }),
+                "Value", "Text", depositType);
+
+            return View(query.OrderByDescending(a => a.CashDepositId).ToList());
         }
 
         //

@@ -67,6 +67,7 @@ namespace Data_Manager.Models
         public DbSet<tbl_deposit_Amount> tbl_deposit_Amount { get; set; }
         public DbSet<tbl_Loan_Transactions> tbl_Loan_Transactions { get; set; }
         public DbSet<tbl_DataEntery> tbl_DataEntery { get; set; }
+        public DbSet<tbl_daily_profit_loss> tbl_daily_profit_loss { get; set; }
     
         public virtual int sp_alterdiagram(string diagramname, Nullable<int> owner_id, Nullable<int> version, byte[] definition)
         {

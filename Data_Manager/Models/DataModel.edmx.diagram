@@ -75,6 +75,7 @@
         <AssociationConnector Association="db.FranchiseModel.FK_tbl_Loan_Transactions_tbl_LoanPerson" />
         <EntityTypeShape EntityType="db.FranchiseModel.tbl_DataEntery" Width="1.5" PointX="5.25" PointY="23" />
         <AssociationConnector Association="db.FranchiseModel.FK_tbl_DataEntery_tbl_Employee" />
+        <EntityTypeShape EntityType="db.FranchiseModel.tbl_daily_profit_loss" Width="1.5" PointX="0.75" PointY="19.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
