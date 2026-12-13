@@ -204,6 +204,7 @@
     <Compile Include="Controllers\CommissionController.cs" />
     <Compile Include="Controllers\CustomerController.cs" />
     <Compile Include="Controllers\DailyDepositController.cs" />
+    <Compile Include="Controllers\DailyProfitLossController.cs" />
     <Compile Include="Controllers\DailyOldStockController.cs" />
     <Compile Include="Controllers\DailySheetController.cs" />
     <Compile Include="Controllers\DailyStockRemainingController.cs" />
@@ -1923,6 +1924,7 @@
     <Content Include="Views\SaleMaster\Invoice - Copy.cshtml" />
     <Content Include="Views\Reports\Daily_Report.cshtml" />
     <Content Include="Views\DailyDeposit\Index.cshtml" />
+    <Content Include="Views\DailyProfitLoss\Index.cshtml" />
     <Content Include="Views\DailyDeposit\Details.cshtml" />
     <Content Include="Views\DailyDeposit\Create.cshtml" />
     <Content Include="Views\DailyDeposit\Edit.cshtml" />

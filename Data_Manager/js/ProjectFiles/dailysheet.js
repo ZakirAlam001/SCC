@@ -37,6 +37,7 @@ function GetAllData(activedate,Mode) {
     }
     s = d.getDate() + '-' + d.toString().substr(4, 3) + '-' + d.getFullYear();
     $('#activedate').val(s);
+    if (typeof CheckPLStatus === 'function') { CheckPLStatus(s); }
     if (typeof ResetDailySummary === 'function') { ResetDailySummary(); }
     GetData(1); GetData(2); GetData(3); GetData(4); GetData(5); GetData(6); GetData(7); GetData(8);
 }
@@ -570,4 +571,106 @@ $('table').dataTable({
     "bPaginate": false, //hide pagination
     "bFilter": false, //hide Search bar
     "bInfo": false, // hide showing entries
+});
+
+// ===== Profit & Loss Save / Update =====
+var plSavedSnapshot = null;
+var plCanEdit = false;
+
+function CheckPLStatus(date) {
+    if (!date) return;
+    plSavedSnapshot = null;
+    $.getJSON('/DailyProfitLoss/CheckStatus', { date: date }, function (res) {
+        var $save = $('#btnSavePL'), $upd = $('#btnUpdatePL');
+        plCanEdit = !!res.canEdit;
+        if (res.exists) {
+            $save.css({ 'opacity': '.4', 'pointer-events': 'none' }).attr('title', 'Record already saved for this date');
+            $upd.css({ 'opacity': '1', 'pointer-events': 'auto' }).attr('title', 'Update P&L for this date');
+            // Load saved values to compare with freshly computed totals
+            if (res.id) {
+                $.getJSON('/DailyProfitLoss/GetDetail', { id: res.id }, function (d) {
+                    if (!d) return;
+                    plSavedSnapshot = {
+                        customerOrder: parseFloat(d.CustomerOrder || 0),
+                        loanCr: parseFloat(d.LoanCr || 0),
+                        paymentSend: parseFloat(d.PaymentSend || 0),
+                        dailyDeposit: parseFloat(d.DailyDeposit || 0),
+                        vendorOrder: parseFloat(d.VendorOrder || 0),
+                        loanDr: parseFloat(d.LoanDr || 0),
+                        dailyExpense: parseFloat(d.DailyExpense || 0),
+                        paymentRecv: parseFloat(d.PaymentRecv || 0)
+                    };
+                    setTimeout(ComparePLWithSaved, 2500);
+                });
+            }
+        } else {
+            $save.css({ 'opacity': '1', 'pointer-events': 'auto' }).attr('title', 'Save P&L for this date');
+            $upd.css({ 'opacity': '1', 'pointer-events': 'auto' }).attr('title', 'Update P&L for this date');
+            setTimeout(function () {
+                showToast('Is date ka P&L abhi save nahi hai — Save button se save karein', 'info');
+            }, 2500);
+        }
+    });
+}
+
+function ComparePLWithSaved() {
+    if (!plSavedSnapshot) return;
+    var cur = {
+        customerOrder: dailySummary.customerOrder || 0,
+        loanCr: dailySummary.loanCr || 0,
+        paymentSend: dailySummary.paymentSend || 0,
+        dailyDeposit: dailySummary.deposit || 0,
+        vendorOrder: dailySummary.vendorOrder || 0,
+        loanDr: dailySummary.loanDr || 0,
+        dailyExpense: dailySummary.expense || 0,
+        paymentRecv: dailySummary.paymentRecv || 0
+    };
+    var diff = false;
+    for (var k in cur) {
+        if (Math.abs((cur[k] || 0) - (plSavedSnapshot[k] || 0)) > 0.009) { diff = true; break; }
+    }
+    if (!diff) return;
+
+    if (!plCanEdit) {
+        showToast('P&L totals farq rakhti hain lekin is purani date ko update nahi kar sakte (sirf admin)', 'warning');
+        return;
+    }
+    if (confirm('Saved P&L totals current data se farq rakhti hain.\nUpdate kar dein?')) {
+        SaveOrUpdatePL('update');
+    }
+}
+
+function SaveProfitLoss() { SaveOrUpdatePL('save'); }
+function UpdateProfitLoss() { SaveOrUpdatePL('update'); }
+
+function SaveOrUpdatePL(mode) {
+    var date = $('.activedate').val();
+    if (!date) { showToast('Please select a date first', 'warning'); return; }
+
+    $.post('/DailyProfitLoss/Save', {
+        mode: mode,
+        TransactionDate: date,
+        customerOrder: dailySummary.customerOrder || 0,
+        loanCr: dailySummary.loanCr || 0,
+        paymentSend: dailySummary.paymentSend || 0,
+        dailyDeposit: dailySummary.deposit || 0,
+        vendorOrder: dailySummary.vendorOrder || 0,
+        loanDr: dailySummary.loanDr || 0,
+        dailyExpense: dailySummary.expense || 0,
+        paymentRecv: dailySummary.paymentRecv || 0
+    }).done(function (res) {
+        if (res && res.success) {
+            showToast(res.message, 'success');
+            CheckPLStatus(date);
+        } else {
+            showToast(res && res.message ? res.message : 'Save failed', 'error');
+            CheckPLStatus(date);
+        }
+    }).fail(function () {
+        showToast('Server error while saving P&L', 'error');
+    });
+}
+
+$(document).ready(function () {
+    setTimeout(function () { CheckPLStatus($('#activedate').val()); }, 500);
 });
