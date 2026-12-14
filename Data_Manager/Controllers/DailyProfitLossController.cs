@@ -16,6 +16,10 @@ namespace Data_Manager.Controllers
         public ActionResult Index()
         {
             ViewBag.IsAdmin = IsAdmin();
+            int orgId = OrgId;
+            var org = db.tbl_Orgcode.FirstOrDefault(a => a.Org_Id == orgId);
+            ViewBag.OrgName = org != null && !string.IsNullOrEmpty(org.Name) ? org.Name : "Bitzenta Business";
+            ViewBag.OrgPhone = org != null ? (org.Cell ?? org.Phone ?? "") : "";
             return View();
         }
 
@@ -93,6 +97,44 @@ namespace Data_Manager.Controllers
                 UpdateBy = d.UpdateBy,
                 UpdateDate = d.UpdateDate
             }, JsonRequestBehavior.AllowGet);
+        }
+
+        public JsonResult GetAllRecords(string fromdate = "", string todate = "")
+        {
+            int orgId = OrgId;
+            var query = db.tbl_daily_profit_loss
+                .Where(a => a.IsDelete == null || a.IsDelete == "No" || a.IsDelete == "N")
+                .Where(a => orgId == 1 || a.Org_Id == orgId);
+
+            DateTime f, t;
+            bool hasFrom = DateTime.TryParse(fromdate, out f);
+            bool hasTo = DateTime.TryParse(todate, out t);
+            if (hasFrom)
+                query = query.Where(a => a.TransactionDate != null && EntityFunctions.TruncateTime(a.TransactionDate) >= f.Date);
+            if (hasTo)
+                query = query.Where(a => a.TransactionDate != null && EntityFunctions.TruncateTime(a.TransactionDate) <= t.Date);
+
+            var data = query.OrderByDescending(a => a.TransactionDate).ToList();
+            return Json(data.Select(a => new
+            {
+                Id = a.daily_profit_loss_ID,
+                Date = a.TransactionDate,
+                CustomerOrder = a.customer_order,
+                LoanCr = a.loan_cr,
+                PaymentSend = a.payment_send,
+                DailyDeposit = a.daily_deposit,
+                VendorOrder = a.vendor_order,
+                LoanDr = a.loan_dr,
+                DailyExpense = a.daily_expense,
+                PaymentRecv = a.payment_recv,
+                TotalPlus = a.total_plus,
+                TotalMinus = a.total_minus,
+                NetProfit = a.net_profit,
+                CreateBy = a.CreateBy,
+                CreateDate = a.CreateDate,
+                UpdateBy = a.UpdateBy,
+                UpdateDate = a.UpdateDate
+            }), JsonRequestBehavior.AllowGet);
         }
 
         public JsonResult GetChartData(string fromdate = "", string todate = "")

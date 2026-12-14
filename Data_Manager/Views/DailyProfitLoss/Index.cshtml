@@ -13,6 +13,8 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
     <link href="~/css/cssnew/css/style.css" rel="stylesheet" />
     <script src="~/HighCharts/code/highcharts.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
         .gl-topbar {
             background: #fff;
@@ -86,6 +88,9 @@
         }
         .pl-table th { font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
         .pl-table td { vertical-align: middle; }
+        .pl-table { font-size: 11px; }
+        .pl-table td, .pl-table th { padding: 4px 6px; white-space: nowrap; }
+        .pl-table th { font-size: 10px; }
         .pl-net-banner {
             border-radius: 12px; padding: 14px; text-align: center;
             font-size: 20px; font-weight: 800; color: #fff; letter-spacing: .5px;
@@ -155,6 +160,9 @@
                                 <li class="nav-item">
                                     <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabGraph" type="button" onclick="InitGraphTab()"><i class="fa fa-chart-line me-1"></i>Graph</button>
                                 </li>
+                                <li class="nav-item">
+                                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabRecords" type="button" onclick="InitRecordsTab()"><i class="fa fa-list me-1"></i>All Records</button>
+                                </li>
                             </ul>
                             <div class="tab-content">
                             <div class="tab-pane fade show active" id="tabDetail">
@@ -192,6 +200,40 @@
                                 <div id="chartDaily" style="height:280px;"></div>
                                 <div class="fw-bold mb-1 mt-3" style="color:#1d4ed8;"><i class="fa fa-chart-column me-1"></i>Monthly Net Profit (Last 13 Months)</div>
                                 <div id="chartMonthly" style="height:280px;"></div>
+                            </div>
+                            <div class="tab-pane fade" id="tabRecords">
+                                <div class="d-flex gap-1 mb-3 flex-wrap align-items-center">
+                                    <input type="date" id="rFromDate" class="pl-date-input" title="From Date" />
+                                    <span class="text-muted">to</span>
+                                    <input type="date" id="rToDate" class="pl-date-input" title="To Date" />
+                                    <button class="gl-icon-btn blue" style="width:34px;height:34px;border-radius:10px;" onclick="LoadAllRecords()" title="Filter"><i class="fa fa-filter" style="font-size:13px;"></i></button>
+                                    <button class="gl-icon-btn gray" style="width:34px;height:34px;border-radius:10px;" onclick="ResetRecordsFilter()" title="Reset - Last 2 Months"><i class="fa fa-rotate-left" style="font-size:13px;"></i></button>
+                                    <button class="gl-icon-btn" style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#4b5563,#1f2937);" onclick="exportPLPdf()" title="Export PDF"><i class="fa fa-file-pdf" style="font-size:13px;"></i></button>
+                                </div>
+                                <div class="table-responsive" style="max-height:62vh; overflow:auto;">
+                                    <table class="table table-sm table-hover align-middle pl-table mb-0">
+                                        <thead class="table-light" style="position:sticky; top:0; z-index:2;">
+                                            <tr>
+                                                <th>Date</th>
+                                                <th class="text-end" title="Customer Order">Cust Order</th>
+                                                <th class="text-end" title="Loan Credit">Loan CR</th>
+                                                <th class="text-end" title="Payment Send">Pay-Send</th>
+                                                <th class="text-end" title="Daily Deposit">Deposit</th>
+                                                <th class="text-end" title="Vendor Order">Ven Order</th>
+                                                <th class="text-end" title="Loan Debit">Loan DR</th>
+                                                <th class="text-end" title="Daily Expense">Expense</th>
+                                                <th class="text-end" title="Payment Receive">Pay-Rec</th>
+                                                <th class="text-end" title="Total Plus">Tot Plus</th>
+                                                <th class="text-end" title="Total Minus">Tot Minus</th>
+                                                <th class="text-end" title="Profit / Loss">Profit/Loss</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="recordsBody">
+                                            <tr><td colspan="12" class="text-center text-muted py-4">Loading...</td></tr>
+                                        </tbody>
+                                        <tfoot id="recordsFooter"></tfoot>
+                                    </table>
+                                </div>
                             </div>
                             </div>
                         </div>
@@ -393,6 +435,209 @@
             };
             if (monthlyChart) { monthlyChart.destroy(); }
             monthlyChart = Highcharts.chart('chartMonthly', cfg);
+        }
+
+        // ===== All Records Tab =====
+        var allRecords = [];
+        var recordsLoaded = false;
+        var ORG_NAME = '@(ViewBag.OrgName ?? "")';
+        var ORG_PHONE = '@(ViewBag.OrgPhone ?? "")';
+
+        function InitRecordsTab() {
+            if (!recordsLoaded) {
+                recordsLoaded = true;
+                ResetRecordsFilter();
+            }
+        }
+
+        function ResetRecordsFilter() {
+            var to = new Date();
+            var from = new Date(); from.setMonth(from.getMonth() - 2);
+            $('#rToDate').val(isoDate(to));
+            $('#rFromDate').val(isoDate(from));
+            LoadAllRecords();
+        }
+
+        function num(v) { return parseFloat(v) || 0; }
+
+        function LoadAllRecords() {
+            var from = $('#rFromDate').val() || '';
+            var to = $('#rToDate').val() || '';
+            $('#recordsBody').html('<tr><td colspan="12" class="text-center text-muted py-4">Loading...</td></tr>');
+            $.getJSON('/DailyProfitLoss/GetAllRecords', { fromdate: from, todate: to }, function (res) {
+                allRecords = res || [];
+                renderRecords();
+            });
+        }
+
+        function renderRecords() {
+            var $body = $('#recordsBody').empty();
+            var sums = { plus: 0, minus: 0, net: 0 };
+            if (!allRecords.length) {
+                $body.html('<tr><td colspan="12" class="text-center text-muted py-4">No records found</td></tr>');
+                $('#recordsFooter').empty();
+                return;
+            }
+            allRecords.forEach(function (r) {
+                var net = num(r.NetProfit);
+                sums.plus += num(r.TotalPlus);
+                sums.minus += num(r.TotalMinus);
+                sums.net += net;
+                var netColor = net >= 0 ? '#16a34a' : '#dc2626';
+                var bgP = 'background:#dcfce7;', bgM = 'background:#fee2e2;', bgN = net >= 0 ? 'background:#dcfce7;' : 'background:#fee2e2;';
+                $body.append(
+                    '<tr>' +
+                    '<td class="fw-semibold">' + fmtDate(r.Date) + '</td>' +
+                    '<td class="text-end" style="' + bgP + '">' + fmtAmt(r.CustomerOrder) + '</td>' +
+                    '<td class="text-end" style="' + bgP + '">' + fmtAmt(r.LoanCr) + '</td>' +
+                    '<td class="text-end" style="' + bgP + '">' + fmtAmt(r.PaymentSend) + '</td>' +
+                    '<td class="text-end" style="' + bgM + '">' + fmtAmt(r.DailyDeposit) + '</td>' +
+                    '<td class="text-end" style="' + bgM + '">' + fmtAmt(r.VendorOrder) + '</td>' +
+                    '<td class="text-end" style="' + bgM + '">' + fmtAmt(r.LoanDr) + '</td>' +
+                    '<td class="text-end" style="' + bgM + '">' + fmtAmt(r.DailyExpense) + '</td>' +
+                    '<td class="text-end" style="' + bgM + '">' + fmtAmt(r.PaymentRecv) + '</td>' +
+                    '<td class="text-end fw-bold text-success" style="' + bgP + '">' + fmtAmt(r.TotalPlus) + '</td>' +
+                    '<td class="text-end fw-bold text-danger" style="' + bgM + '">' + fmtAmt(r.TotalMinus) + '</td>' +
+                    '<td class="text-end fw-bold" style="' + bgN + 'color:' + netColor + ';">' + (net >= 0 ? '+' : '-') + fmtAmt(net) + '</td>' +
+                    '</tr>'
+                );
+            });
+            var netColor = sums.net >= 0 ? '#16a34a' : '#dc2626';
+            $('#recordsFooter').html(
+                '<tr class="fw-bold" style="background:#f0fdf4;">' +
+                '<td class="text-end">TOTAL (' + allRecords.length + ')</td>' +
+                '<td class="text-end"></td><td class="text-end"></td><td class="text-end"></td>' +
+                '<td class="text-end"></td><td class="text-end"></td><td class="text-end"></td>' +
+                '<td class="text-end"></td><td class="text-end"></td>' +
+                '<td class="text-end text-success">' + fmtAmt(sums.plus) + '</td>' +
+                '<td class="text-end text-danger">' + fmtAmt(sums.minus) + '</td>' +
+                '<td class="text-end" style="color:' + netColor + ';">' + (sums.net >= 0 ? '+' : '-') + fmtAmt(sums.net) + '</td>' +
+                '</tr>'
+            );
+        }
+
+        function fileDateStr() {
+            var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+            var d = new Date();
+            return ("0"+d.getDate()).slice(-2) + "-" + months[d.getMonth()] + "-" + d.getFullYear();
+        }
+
+        function exportPLPdf() {
+            if (!allRecords.length) { alert('No data to export'); return; }
+            if (typeof html2canvas === 'undefined' || !window.jspdf || !window.jspdf.jsPDF) {
+                alert('PDF libraries not loaded. Refresh page (Ctrl+F5).'); return;
+            }
+
+            var tp = 0, tm = 0, tn = 0;
+            allRecords.forEach(function (r) { tp += num(r.TotalPlus); tm += num(r.TotalMinus); tn += num(r.NetProfit); });
+            var netC = tn >= 0 ? '#16a34a' : '#dc2626';
+            var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+
+            var rowsHtml = '';
+            allRecords.forEach(function (r, i) {
+                var n = num(r.NetProfit);
+                var bg = i % 2 === 0 ? '#ffffff' : '#f9fafb';
+                var cell = function (v, isPlus, isNet) {
+                    var b = isNet ? (n >= 0 ? '#dcfce7' : '#fee2e2') : (isPlus ? '#dcfce7' : '#fee2e2');
+                    var col = isNet ? (n >= 0 ? '#16a34a' : '#dc2626') : (isPlus ? '#16a34a' : '#dc2626');
+                    return '<td style="padding:5px 8px;border:1px solid #e5e7eb;text-align:right;background:' + b + ';font-weight:bold;color:' + col + ';">' + v + '</td>';
+                };
+                var cellP = function (v) { return '<td style="padding:5px 8px;border:1px solid #e5e7eb;text-align:right;background:#dcfce7;color:#16a34a;font-weight:bold;">' + v + '</td>'; };
+                var cellM = function (v) { return '<td style="padding:5px 8px;border:1px solid #e5e7eb;text-align:right;background:#fee2e2;color:#dc2626;font-weight:bold;">' + v + '</td>'; };
+                rowsHtml += '<tr style="background:' + bg + ';">' +
+                    '<td style="padding:5px 8px;border:1px solid #e5e7eb;">' + esc(fmtDate(r.Date)) + '</td>' +
+                    cellP(fmtAmt(r.CustomerOrder)) + cellP(fmtAmt(r.LoanCr)) + cellP(fmtAmt(r.PaymentSend)) +
+                    cellM(fmtAmt(r.DailyDeposit)) + cellM(fmtAmt(r.VendorOrder)) + cellM(fmtAmt(r.LoanDr)) +
+                    cellM(fmtAmt(r.DailyExpense)) + cellM(fmtAmt(r.PaymentRecv)) +
+                    cellP(fmtAmt(r.TotalPlus)) + cellM(fmtAmt(r.TotalMinus)) +
+                    cell((n >= 0 ? '+' : '-') + fmtAmt(n), false, true) +
+                    '</tr>';
+            });
+
+            var html = '<div style="width:1300px;padding:24px;background:#fff;font-family:Arial,Helvetica,sans-serif;">' +
+                '<div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #16a34a;padding-bottom:12px;">' +
+                    '<div><div style="font-size:20px;font-weight:700;color:#111827;">' + esc(ORG_NAME || 'Bitzenta Business') + '</div>' +
+                    (ORG_PHONE ? '<div style="font-size:12px;color:#6b7280;margin-top:2px;">' + esc(ORG_PHONE) + '</div>' : '') + '</div>' +
+                    '<div style="text-align:right;"><div style="font-size:18px;font-weight:700;color:#111827;">Daily Profit &amp; Loss Statement</div>' +
+                    '<div style="font-size:11px;color:#6b7280;margin-top:3px;">From: ' + esc($('#rFromDate').val() || 'Start') + ' &nbsp;|&nbsp; To: ' + esc($('#rToDate').val() || 'Today') + '</div></div>' +
+                '</div>' +
+                '<div style="margin:12px 0;font-size:12px;color:#374151;">Entries: ' + allRecords.length +
+                ' &nbsp;|&nbsp; <b style="color:#16a34a;">Total Plus: +' + fmtAmt(tp) + '</b>' +
+                ' &nbsp;|&nbsp; <b style="color:#dc2626;">Total Minus: -' + fmtAmt(tm) + '</b>' +
+                ' &nbsp;|&nbsp; <b style="color:' + netC + ';">Net: ' + (tn >= 0 ? '+' : '-') + fmtAmt(tn) + ' (' + (tn >= 0 ? 'Profit' : 'Loss') + ')</b></div>' +
+                '<table style="width:100%;border-collapse:collapse;font-size:10px;color:#1f2937;">' +
+                '<thead><tr style="background:#16a34a;color:#fff;">' +
+                '<th style="padding:6px 8px;border:1px solid #e5e7eb;text-align:left;">Date</th>' +
+                '<th style="padding:6px 8px;border:1px solid #e5e7eb;">Customer Order</th>' +
+                '<th style="padding:6px 8px;border:1px solid #e5e7eb;">Loan CR</th>' +
+                '<th style="padding:6px 8px;border:1px solid #e5e7eb;">Payment Send</th>' +
+                '<th style="padding:6px 8px;border:1px solid #e5e7eb;">Daily Deposit</th>' +
+                '<th style="padding:6px 8px;border:1px solid #e5e7eb;">Vendor Order</th>' +
+                '<th style="padding:6px 8px;border:1px solid #e5e7eb;">Loan DR</th>' +
+                '<th style="padding:6px 8px;border:1px solid #e5e7eb;">Daily Expense</th>' +
+                '<th style="padding:6px 8px;border:1px solid #e5e7eb;">Payment Recv</th>' +
+                '<th style="padding:6px 8px;border:1px solid #e5e7eb;">Total Plus</th>' +
+                '<th style="padding:6px 8px;border:1px solid #e5e7eb;">Total Minus</th>' +
+                '<th style="padding:6px 8px;border:1px solid #e5e7eb;">Net Profit</th>' +
+                '</tr></thead><tbody>' + rowsHtml + '</tbody>' +
+                '<tfoot><tr style="background:#f0fdf4;font-weight:bold;">' +
+                '<td style="padding:6px 8px;border:1px solid #e5e7eb;text-align:right;">TOTAL</td>' +
+                '<td style="padding:6px 8px;border:1px solid #e5e7eb;"></td><td style="padding:6px 8px;border:1px solid #e5e7eb;"></td><td style="padding:6px 8px;border:1px solid #e5e7eb;"></td>' +
+                '<td style="padding:6px 8px;border:1px solid #e5e7eb;"></td><td style="padding:6px 8px;border:1px solid #e5e7eb;"></td><td style="padding:6px 8px;border:1px solid #e5e7eb;"></td>' +
+                '<td style="padding:6px 8px;border:1px solid #e5e7eb;"></td><td style="padding:6px 8px;border:1px solid #e5e7eb;"></td>' +
+                '<td style="padding:6px 8px;border:1px solid #e5e7eb;text-align:right;color:#16a34a;">' + fmtAmt(tp) + '</td>' +
+                '<td style="padding:6px 8px;border:1px solid #e5e7eb;text-align:right;color:#dc2626;">' + fmtAmt(tm) + '</td>' +
+                '<td style="padding:6px 8px;border:1px solid #e5e7eb;text-align:right;color:' + netC + ';">' + (tn >= 0 ? '+' : '-') + fmtAmt(tn) + '</td>' +
+                '</tr></tfoot></table>' +
+                '<div style="margin-top:10px;font-size:9px;color:#9ca3af;text-align:center;">Generated on ' + fileDateStr() + ' — Bitzenta</div>' +
+                '</div>';
+
+            var container = $('<div>').css({ position: 'fixed', left: '-99999px', top: 0 }).html(html);
+            $('body').append(container);
+
+            html2canvas(container[0], { scale: 1.5, backgroundColor: '#ffffff', logging: false }).then(function (canvas) {
+                container.remove();
+                try {
+                var doc = new window.jspdf.jsPDF('l', 'pt', 'a4');
+                var pw = doc.internal.pageSize.getWidth();
+                var ph = doc.internal.pageSize.getHeight();
+                var margin = 20;
+                var usableW = pw - margin * 2;
+                var usableH = ph - margin * 2;
+                var imgW = usableW;
+                var imgH = canvas.height * imgW / canvas.width;
+
+                if (imgH <= usableH) {
+                    doc.addImage(canvas.toDataURL('image/png'), 'PNG', margin, margin, imgW, imgH);
+                } else {
+                    var sliceCanvas = document.createElement('canvas');
+                    sliceCanvas.width = canvas.width;
+                    var sliceH = Math.floor(canvas.height * usableH / imgH);
+                    var y = 0, first = true, pageNo = 1;
+                    while (y < canvas.height) {
+                        var h = Math.min(sliceH, canvas.height - y);
+                        sliceCanvas.height = h;
+                        var ctx = sliceCanvas.getContext('2d');
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(0, 0, sliceCanvas.width, h);
+                        ctx.drawImage(canvas, 0, y, canvas.width, h, 0, 0, canvas.width, h);
+                        if (!first) doc.addPage();
+                        var sImgH = h * imgW / canvas.width;
+                        doc.addImage(sliceCanvas.toDataURL('image/png'), 'PNG', margin, margin, imgW, sImgH);
+                        // footer
+                        doc.setFontSize(8); doc.setTextColor(120);
+                        doc.text('Page ' + pageNo, pw - margin, ph - 10, { align: 'right' });
+                        y += h; first = false; pageNo++;
+                    }
+                }
+                doc.save('ProfitLoss_' + fileDateStr() + '.pdf');
+                } catch (e) {
+                    alert('PDF error: ' + e.message);
+                }
+            }).catch(function (err) {
+                container.remove();
+                alert('PDF generation failed: ' + (err && err.message ? err.message : 'unknown error'));
+            });
         }
 
         $(document).ready(function () { ResetPLFilter(); });
